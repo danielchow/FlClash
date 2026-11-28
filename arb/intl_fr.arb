@@ -1235,5 +1235,20 @@
   "selectHttpRequestHint": "Sa requête, sa réponse et ses temps s’affichent ici",
   "httpConditionShows": "Requêtes affichées : {count}",
   "httpConditionValuesIn": "{field} dans la liste",
-  "httpConditionTip": "Les conditions d’un même champ en demandent une seule, celles de champs différents toutes."
+  "httpConditionTip": "Les conditions d’un même champ en demandent une seule, celles de champs différents toutes.",
+  "tailscale": "Tailscale",
+  "tailscaleDesc": "Rejoindre le tailnet via la sortie intégrée, sans conflit VPN",
+  "tailscaleEnable": "Activer Tailscale",
+  "tailscaleEnableDesc": "L’appareil rejoint le tailnet directement via FlClash",
+  "tailscaleAuthKey": "Clé d’authentification",
+  "tailscaleHostname": "Nom d’hôte",
+  "tailscaleEphemeral": "Nœud éphémère",
+  "tailscaleEphemeralDesc": "Le nœud disparaît à la déconnexion sans réauthentification",
+  "tailscaleRoutes": "Routes supplémentaires",
+  "tailscaleRoutesInvalid": "Route invalide : {route}",
+  "tailscaleTaildrop": "Recevoir des fichiers avec Taildrop",
+  "tailscaleTaildropDesc": "Touchez pour accorder l’accès au stockage (accès à tous les fichiers sur Android 11+). Les fichiers sont enregistrés dans le dossier configuré ; le modifier ne déplace pas les fichiers existants.",
+  "tailscaleTaildropFolder": "Dossier des fichiers reçus",
+  "tailscaleTaildropFolderInvalid": "Saisissez un chemin absolu tel que /storage/emulated/0/Download/Taildrop, ou laissez vide pour rétablir la valeur par défaut.",
+  "tailscaleTaildropSettingsFailed": "Impossible d’ouvrir les paramètres de stockage. Accordez à FlClash l’accès à tous les fichiers dans les paramètres Android."
 }

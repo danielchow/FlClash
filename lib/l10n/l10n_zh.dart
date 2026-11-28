@@ -4036,4 +4036,54 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get httpConditionTip => '同一字段的条件满足其一即可，不同字段的都要满足。';
+
+  @override
+  String get tailscale => 'Tailscale';
+
+  @override
+  String get tailscaleDesc => '通过内置出站加入 tailnet，无 VPN 冲突';
+
+  @override
+  String get tailscaleEnable => '启用 Tailscale';
+
+  @override
+  String get tailscaleEnableDesc => '设备通过 FlClash 本身加入 tailnet';
+
+  @override
+  String get tailscaleAuthKey => '认证密钥';
+
+  @override
+  String get tailscaleHostname => '主机名';
+
+  @override
+  String get tailscaleEphemeral => '临时节点';
+
+  @override
+  String get tailscaleEphemeralDesc => '断开后节点自动消失，无需重新认证';
+
+  @override
+  String get tailscaleRoutes => '额外路由';
+
+  @override
+  String tailscaleRoutesInvalid(String route) {
+    return '无效路由：$route';
+  }
+
+  @override
+  String get tailscaleTaildrop => '通过 Taildrop 接收文件';
+
+  @override
+  String get tailscaleTaildropDesc =>
+      '点击授予存储权限（Android 11 及以上需要“所有文件访问权限”）。收到的文件保存到设置的文件夹；更改文件夹不会移动已有文件。';
+
+  @override
+  String get tailscaleTaildropFolder => '接收文件保存位置';
+
+  @override
+  String get tailscaleTaildropFolderInvalid =>
+      '请输入文件夹的绝对路径，例如 /storage/emulated/0/Download/Taildrop，留空可恢复默认位置。';
+
+  @override
+  String get tailscaleTaildropSettingsFailed =>
+      '无法打开存储设置。请在 Android 设置中授予 FlClash 所有文件访问权限。';
 }

@@ -59,7 +59,7 @@ func TestProxyOnlyTrafficLeavesOutADirectProxyOfAnyName(t *testing.T) {
 }
 
 type resettableOutbound struct {
-	constant.ProxyAdapter
+	outbound.ProxyAdapter
 	resets int
 }
 
@@ -101,5 +101,56 @@ func TestResetNetworkResetsEveryProvidersNodeOfOneName(t *testing.T) {
 
 	if first.resets != 1 || second.resets != 1 {
 		t.Fatalf("ResetNetwork ran %d and %d times, want 1 each", first.resets, second.resets)
+	}
+}
+
+type tailscaleLikeOutbound struct {
+	outbound.ProxyAdapter
+	resets   int
+	notifies []string
+	injects  int
+}
+
+func (o *tailscaleLikeOutbound) ResetNetwork()                 { o.resets++ }
+func (o *tailscaleLikeOutbound) NotifyNetworkChanged(r string) { o.notifies = append(o.notifies, r) }
+func (o *tailscaleLikeOutbound) InjectNetmonEvent()            { o.injects++ }
+
+func TestResetNetworkUnwrapsAutoCloseAndSingMuxExactlyOnce(t *testing.T) {
+	ts := &tailscaleLikeOutbound{ProxyAdapter: outbound.NewRejectWithOption(outbound.RejectOption{Name: "TS"})}
+	wg := &resettableOutbound{ProxyAdapter: outbound.NewRejectWithOption(outbound.RejectOption{Name: "WG"})}
+	wrappedTS := outbound.NewAutoCloseProxyAdapter(ts)
+	wrappedWG := outbound.NewAutoCloseProxyAdapter(&outbound.SingMux{ProxyAdapter: wg})
+	t.Cleanup(func() {
+		_ = wrappedTS.Close()
+		_ = wrappedWG.Close()
+		tunnel.UpdateProxies(nil, nil)
+	})
+
+	tunnel.UpdateProxies(map[string]constant.Proxy{
+		"TS":     adapter.NewProxy(wrappedTS),
+		"WG":     adapter.NewProxy(wrappedWG),
+		"DIRECT": adapter.NewProxy(outbound.NewDirect()),
+	}, nil)
+
+	handleResetNetwork()
+
+	if ts.resets != 1 {
+		t.Fatalf("TS ResetNetwork ran %d times, want 1", ts.resets)
+	}
+	if len(ts.notifies) != 0 {
+		t.Fatalf("handleResetNetwork unexpectedly called NotifyNetworkChanged: %v", ts.notifies)
+	}
+	if wg.resets != 1 {
+		t.Fatalf("WG ResetNetwork ran %d times, want 1", wg.resets)
+	}
+
+	handleNetworkChanged()
+	if len(ts.notifies) != 1 || ts.notifies[0] != "network-changed" {
+		t.Fatalf("handleNetworkChanged notifies = %v, want [network-changed]", ts.notifies)
+	}
+
+	injectTailscaleNetmonEvent()
+	if ts.injects != 1 {
+		t.Fatalf("InjectNetmonEvent ran %d times, want 1", ts.injects)
 	}
 }

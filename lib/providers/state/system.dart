@@ -40,7 +40,12 @@ CoreOptions coreOptions(Ref ref) {
 }
 
 @riverpod
-({PatchClashConfig patchConfig, bool appendSystemDns, bool bypassPrivateRoute})
+({
+  PatchClashConfig patchConfig,
+  bool appendSystemDns,
+  bool bypassPrivateRoute,
+  TailscaleProps tailscaleProps,
+})
 setupPatch(Ref ref) {
   return (
     patchConfig: ref.watch(
@@ -55,6 +60,7 @@ setupPatch(Ref ref) {
         ref.watch(
           networkSettingProvider.select((state) => state.bypassPrivateRoute),
         ),
+    tailscaleProps: ref.watch(tailscaleSettingProvider),
   );
 }
 
@@ -229,18 +235,37 @@ Future<List<String>> vpnRouteAddress(Ref ref) async {
   final bypassPrivateRoute = ref.watch(
     networkSettingProvider.select((state) => state.bypassPrivateRoute),
   );
+  final tailscale = ref.watch(
+    tailscaleSettingProvider.select(
+      (state) => TailscaleProps(enable: state.enable, routes: state.routes),
+    ),
+  );
   final network = await modules;
-  return routes
-      .copyWith(
-        routeAddress: routes.routeAddress.isEmpty
-            ? const []
-            : {...routes.routeAddress, ...network.routeAddress}.toList(),
-        routeExcludeAddress: {
-          ...routes.routeExcludeAddress,
-          ...?network.routeExcludeAddress?.values,
-        }.toList(),
-      )
-      .vpnRouteAddress(bypassPrivateRoute: bypassPrivateRoute);
+  final effectiveTun = routes.copyWith(
+    routeAddress: routes.routeAddress.isEmpty
+        ? const []
+        : {...routes.routeAddress, ...network.routeAddress}.toList(),
+    routeExcludeAddress: {
+      ...routes.routeExcludeAddress,
+      ...?network.routeExcludeAddress?.values,
+    }.toList(),
+  );
+  final excluded = effectiveTun.excludedRoutes(
+    bypassPrivateRoute: bypassPrivateRoute,
+  );
+  if (effectiveTun.routeAddress.isEmpty && excluded.isEmpty) {
+    return const [];
+  }
+  final tailscaleCidrs = tailscale.enable
+      ? tailscaleIncludedCidrs(tailscale)
+      : const <String>[];
+  return Isolate.run(
+    () => computeTailscaleVpnRoutes(
+      routeAddress: effectiveTun.routeAddress,
+      excluded: excluded,
+      tailscaleCidrs: tailscaleCidrs,
+    ),
+  );
 }
 
 @Riverpod(keepAlive: true)

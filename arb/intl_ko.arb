@@ -1235,5 +1235,20 @@
   "selectHttpRequestHint": "요청, 응답, 소요 시간이 여기에 표시됩니다",
   "httpConditionShows": "요청 {count}개로 좁혀집니다",
   "httpConditionValuesIn": "현재 요청의 {field}",
-  "httpConditionTip": "같은 필드의 조건은 하나만 맞으면 되고, 다른 필드의 조건은 모두 맞아야 합니다."
+  "httpConditionTip": "같은 필드의 조건은 하나만 맞으면 되고, 다른 필드의 조건은 모두 맞아야 합니다.",
+  "tailscale": "Tailscale",
+  "tailscaleDesc": "내장 아웃바운드로 VPN 충돌 없이 tailnet에 연결",
+  "tailscaleEnable": "Tailscale 사용",
+  "tailscaleEnableDesc": "기기가 FlClash를 통해 직접 tailnet에 참여합니다",
+  "tailscaleAuthKey": "인증 키",
+  "tailscaleHostname": "호스트 이름",
+  "tailscaleEphemeral": "임시 노드",
+  "tailscaleEphemeralDesc": "연결이 끊기면 노드가 자동으로 사라지며 재인증이 필요 없습니다",
+  "tailscaleRoutes": "추가 경로",
+  "tailscaleRoutesInvalid": "올바르지 않은 경로: {route}",
+  "tailscaleTaildrop": "Taildrop으로 파일 받기",
+  "tailscaleTaildropDesc": "탭하여 저장소 권한을 허용하세요(Android 11 이상은 모든 파일 액세스 권한 필요). 받은 파일은 설정된 폴더에 저장되며 폴더를 변경해도 기존 파일은 이동되지 않습니다.",
+  "tailscaleTaildropFolder": "받은 파일 폴더",
+  "tailscaleTaildropFolderInvalid": "/storage/emulated/0/Download/Taildrop 같은 절대 경로를 입력하거나 비워 두어 기본값으로 복원하세요.",
+  "tailscaleTaildropSettingsFailed": "저장소 설정을 열 수 없습니다. Android 설정에서 FlClash에 모든 파일 액세스 권한을 허용해 주세요."
 }

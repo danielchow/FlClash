@@ -4335,4 +4335,57 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get httpConditionTip =>
       'Las condiciones de un mismo campo se cumplen con una de ellas; las de campos distintos, todas.';
+
+  @override
+  String get tailscale => 'Tailscale';
+
+  @override
+  String get tailscaleDesc =>
+      'Únete a tu tailnet mediante el outbound integrado, sin conflictos de VPN';
+
+  @override
+  String get tailscaleEnable => 'Activar Tailscale';
+
+  @override
+  String get tailscaleEnableDesc =>
+      'El dispositivo se une a la tailnet directamente desde FlClash';
+
+  @override
+  String get tailscaleAuthKey => 'Clave de autenticación';
+
+  @override
+  String get tailscaleHostname => 'Nombre de host';
+
+  @override
+  String get tailscaleEphemeral => 'Nodo efímero';
+
+  @override
+  String get tailscaleEphemeralDesc =>
+      'El nodo desaparece al desconectarse sin requerir nueva autenticación';
+
+  @override
+  String get tailscaleRoutes => 'Rutas adicionales';
+
+  @override
+  String tailscaleRoutesInvalid(String route) {
+    return 'Ruta no válida: $route';
+  }
+
+  @override
+  String get tailscaleTaildrop => 'Recibir archivos con Taildrop';
+
+  @override
+  String get tailscaleTaildropDesc =>
+      'Toca para conceder acceso al almacenamiento (acceso a todos los archivos en Android 11+). Los archivos se guardan en la carpeta configurada; al cambiarla no se mueven los existentes.';
+
+  @override
+  String get tailscaleTaildropFolder => 'Carpeta de archivos recibidos';
+
+  @override
+  String get tailscaleTaildropFolderInvalid =>
+      'Introduce una ruta absoluta, como /storage/emulated/0/Download/Taildrop, o déjala vacía para restaurar el valor predeterminado.';
+
+  @override
+  String get tailscaleTaildropSettingsFailed =>
+      'No se pudo abrir la configuración de almacenamiento. Concede a FlClash acceso a todos los archivos en los ajustes de Android.';
 }

@@ -160,8 +160,16 @@ func applyConfig(params *SetupParams) error {
 		cfg = fallback
 	}
 
+	prevTailscale := snapshotManagedTailscaleOutbounds()
 	currentConfig = cfg
 	hub.ApplyConfig(cfg)
+	currentTailscale := snapshotManagedTailscaleOutbounds()
+	if len(prevTailscale) > 0 {
+		safeGo("closeTailscale", func() {
+			closeReplacedTailscaleOutbounds(prevTailscale, currentTailscale)
+		})
+	}
+	startTailscaleReceivers()
 	currentRuleTable.observe()
 	patchSelectGroup(params.SelectedMap)
 	updateListeners(cfg)

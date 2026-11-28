@@ -101,16 +101,19 @@ final class SetupPatchProvider
             bool appendSystemDns,
             bool bypassPrivateRoute,
             PatchClashConfig patchConfig,
+            TailscaleProps tailscaleProps,
           }),
           ({
             bool appendSystemDns,
             bool bypassPrivateRoute,
             PatchClashConfig patchConfig,
+            TailscaleProps tailscaleProps,
           }),
           ({
             bool appendSystemDns,
             bool bypassPrivateRoute,
             PatchClashConfig patchConfig,
+            TailscaleProps tailscaleProps,
           })
         >
     with
@@ -119,6 +122,7 @@ final class SetupPatchProvider
             bool appendSystemDns,
             bool bypassPrivateRoute,
             PatchClashConfig patchConfig,
+            TailscaleProps tailscaleProps,
           })
         > {
   SetupPatchProvider._()
@@ -142,6 +146,7 @@ final class SetupPatchProvider
       bool appendSystemDns,
       bool bypassPrivateRoute,
       PatchClashConfig patchConfig,
+      TailscaleProps tailscaleProps,
     })
   >
   $createElement($ProviderPointer pointer) => $ProviderElement(pointer);
@@ -151,6 +156,7 @@ final class SetupPatchProvider
     bool appendSystemDns,
     bool bypassPrivateRoute,
     PatchClashConfig patchConfig,
+    TailscaleProps tailscaleProps,
   })
   create(Ref ref) {
     return setupPatch(ref);
@@ -162,6 +168,7 @@ final class SetupPatchProvider
       bool appendSystemDns,
       bool bypassPrivateRoute,
       PatchClashConfig patchConfig,
+      TailscaleProps tailscaleProps,
     })
     value,
   ) {
@@ -173,13 +180,14 @@ final class SetupPatchProvider
               bool appendSystemDns,
               bool bypassPrivateRoute,
               PatchClashConfig patchConfig,
+              TailscaleProps tailscaleProps,
             })
           >(value),
     );
   }
 }
 
-String _$setupPatchHash() => r'd09fb41d40ced4cd47c9131fe55e983e35128724';
+String _$setupPatchHash() => r'd3a82104b1460767ff5754908604653a0b8d5dc5';
 
 @ProviderFor(trayState)
 final trayStateProvider = TrayStateProvider._();
@@ -475,7 +483,7 @@ final class VpnRouteAddressProvider
   }
 }
 
-String _$vpnRouteAddressHash() => r'2994a2c0890fa22e06c30af4703e052b3c056c90';
+String _$vpnRouteAddressHash() => r'cba73880bcc811c6aabaa5e3a68b9163451732f1';
 
 @ProviderFor(vpnOptions)
 final vpnOptionsProvider = VpnOptionsProvider._();

@@ -1235,5 +1235,20 @@
   "selectHttpRequestHint": "Здесь появятся запрос, ответ и время",
   "httpConditionShows": "Останется запросов: {count}",
   "httpConditionValuesIn": "{field} в списке",
-  "httpConditionTip": "Условия по одному полю объединяются через «или», по разным полям — через «и»."
+  "httpConditionTip": "Условия по одному полю объединяются через «или», по разным полям — через «и».",
+  "tailscale": "Tailscale",
+  "tailscaleDesc": "Подключение к tailnet через встроенный исходящий прокси без конфликта VPN",
+  "tailscaleEnable": "Включить Tailscale",
+  "tailscaleEnableDesc": "Устройство подключается к tailnet напрямую через FlClash",
+  "tailscaleAuthKey": "Ключ авторизации",
+  "tailscaleHostname": "Имя хоста",
+  "tailscaleEphemeral": "Эфемерный узел",
+  "tailscaleEphemeralDesc": "Узел удаляется после отключения, повторная авторизация не требуется",
+  "tailscaleRoutes": "Дополнительные маршруты",
+  "tailscaleRoutesInvalid": "Недопустимый маршрут: {route}",
+  "tailscaleTaildrop": "Приём файлов через Taildrop",
+  "tailscaleTaildropDesc": "Нажмите, чтобы выдать доступ к хранилищу (на Android 11+ требуется доступ ко всем файлам). Файлы сохраняются в выбранную папку; при её смене существующие файлы не переносятся.",
+  "tailscaleTaildropFolder": "Папка для принятых файлов",
+  "tailscaleTaildropFolderInvalid": "Введите абсолютный путь, например /storage/emulated/0/Download/Taildrop, или оставьте пустым для значения по умолчанию.",
+  "tailscaleTaildropSettingsFailed": "Не удалось открыть настройки хранилища. Выдайте FlClash доступ ко всем файлам в настройках Android."
 }

@@ -98,6 +98,7 @@ func handleShutdown() {
 	setRunning(false)
 	listener.StopListener()
 	updater.StopGeoUpdater()
+	closeReplacedTailscaleOutbounds(snapshotManagedTailscaleOutbounds(), nil)
 	executor.Shutdown()
 	currentConfig = nil
 	isInit.Store(false)

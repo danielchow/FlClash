@@ -6,6 +6,7 @@ typedef _SetupInputs = (
   SetupState,
   PatchClashConfig,
   NetworkProps,
+  TailscaleProps,
   SetupParams,
 );
 
@@ -490,6 +491,7 @@ class SetupAction extends _$SetupAction {
           setupState,
           _effectivePatchConfig(ref.read(patchClashConfigProvider)),
           ref.read(networkSettingProvider),
+          ref.read(tailscaleSettingProvider),
           _appliedParams,
         );
   }
@@ -648,6 +650,8 @@ class SetupAction extends _$SetupAction {
             : lastMatchTarget(profileBase.base.matchRules),
         safeMode: ref.read(safeModeProvider),
         mitmModules: setupState.mitmModules,
+        tailscaleProps: ref.read(tailscaleSettingProvider),
+        enableTaildrop: system.isAndroid,
       ),
     );
     if (profileBase == null) {
@@ -850,6 +854,7 @@ class SetupAction extends _$SetupAction {
     final pushWatch = Stopwatch()..start();
     final realPatchConfig = _effectivePatchConfig(patchConfig);
     final networkSetting = ref.read(networkSettingProvider);
+    final tailscaleSetting = ref.read(tailscaleSettingProvider);
     SetupState? setupState;
     final realProfile = await globalState.safeRun(() async {
       final state = await ref.read(setupStateProvider(profile?.id).future);
@@ -863,6 +868,7 @@ class SetupAction extends _$SetupAction {
         state,
         realPatchConfig,
         networkSetting,
+        tailscaleSetting,
         _appliedParams,
       ),
       _ => null,

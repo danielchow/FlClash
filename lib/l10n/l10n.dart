@@ -7529,6 +7529,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Conditions on one field match any of them, on different fields all.'**
   String get httpConditionTip;
+
+  /// No description provided for @tailscale.
+  ///
+  /// In en, this message translates to:
+  /// **'Tailscale'**
+  String get tailscale;
+
+  /// No description provided for @tailscaleDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Join tailnet via built-in outbound, no VPN conflict'**
+  String get tailscaleDesc;
+
+  /// No description provided for @tailscaleEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Tailscale'**
+  String get tailscaleEnable;
+
+  /// No description provided for @tailscaleEnableDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Device joins the tailnet through FlClash itself'**
+  String get tailscaleEnableDesc;
+
+  /// No description provided for @tailscaleAuthKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Auth key'**
+  String get tailscaleAuthKey;
+
+  /// No description provided for @tailscaleHostname.
+  ///
+  /// In en, this message translates to:
+  /// **'Hostname'**
+  String get tailscaleHostname;
+
+  /// No description provided for @tailscaleEphemeral.
+  ///
+  /// In en, this message translates to:
+  /// **'Ephemeral node'**
+  String get tailscaleEphemeral;
+
+  /// No description provided for @tailscaleEphemeralDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Node disappears when disconnected, no re-auth needed'**
+  String get tailscaleEphemeralDesc;
+
+  /// No description provided for @tailscaleRoutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra routes'**
+  String get tailscaleRoutes;
+
+  /// No description provided for @tailscaleRoutesInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid route: {route}'**
+  String tailscaleRoutesInvalid(String route);
+
+  /// No description provided for @tailscaleTaildrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive files with Taildrop'**
+  String get tailscaleTaildrop;
+
+  /// No description provided for @tailscaleTaildropDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to grant storage access (All files access on Android 11+). Files are saved to the configured folder; existing files are not moved when you change it.'**
+  String get tailscaleTaildropDesc;
+
+  /// No description provided for @tailscaleTaildropFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Received files folder'**
+  String get tailscaleTaildropFolder;
+
+  /// No description provided for @tailscaleTaildropFolderInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an absolute folder path, such as /storage/emulated/0/Download/Taildrop, or leave empty to restore the default.'**
+  String get tailscaleTaildropFolderInvalid;
+
+  /// No description provided for @tailscaleTaildropSettingsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open storage settings. Grant FlClash All files access in Android Settings.'**
+  String get tailscaleTaildropSettingsFailed;
 }
 
 class _AppLocalizationsDelegate

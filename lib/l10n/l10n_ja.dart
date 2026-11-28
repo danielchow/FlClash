@@ -4083,4 +4083,54 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get httpConditionTip => '同じフィールドの条件はいずれか一つ、異なるフィールドの条件はすべてに一致します。';
+
+  @override
+  String get tailscale => 'Tailscale';
+
+  @override
+  String get tailscaleDesc => '内蔵アウトバウンドで tailnet に参加（VPN 競合なし）';
+
+  @override
+  String get tailscaleEnable => 'Tailscale を有効にする';
+
+  @override
+  String get tailscaleEnableDesc => 'FlClash 自身を通じて tailnet に参加します';
+
+  @override
+  String get tailscaleAuthKey => '認証キー';
+
+  @override
+  String get tailscaleHostname => 'ホスト名';
+
+  @override
+  String get tailscaleEphemeral => '一時ノード';
+
+  @override
+  String get tailscaleEphemeralDesc => '切断後にノードが自動的に削除され、再認証が不要になります';
+
+  @override
+  String get tailscaleRoutes => '追加ルート';
+
+  @override
+  String tailscaleRoutesInvalid(String route) {
+    return '無効なルート: $route';
+  }
+
+  @override
+  String get tailscaleTaildrop => 'Taildrop でファイルを受信';
+
+  @override
+  String get tailscaleTaildropDesc =>
+      'タップしてストレージ権限を付与します（Android 11 以降は「すべてのファイルへのアクセス」）。受信ファイルは設定フォルダに保存され、変更しても既存ファイルは移動されません。';
+
+  @override
+  String get tailscaleTaildropFolder => '受信ファイルの保存先';
+
+  @override
+  String get tailscaleTaildropFolderInvalid =>
+      '/storage/emulated/0/Download/Taildrop のような絶対パスを入力するか、空のままにして既定に戻してください。';
+
+  @override
+  String get tailscaleTaildropSettingsFailed =>
+      'ストレージ設定を開けませんでした。Android の設定から FlClash にすべてのファイルへのアクセスを許可してください。';
 }

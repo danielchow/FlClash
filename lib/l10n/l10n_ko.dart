@@ -4161,4 +4161,54 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get httpConditionTip =>
       '같은 필드의 조건은 하나만 맞으면 되고, 다른 필드의 조건은 모두 맞아야 합니다.';
+
+  @override
+  String get tailscale => 'Tailscale';
+
+  @override
+  String get tailscaleDesc => '내장 아웃바운드로 VPN 충돌 없이 tailnet에 연결';
+
+  @override
+  String get tailscaleEnable => 'Tailscale 사용';
+
+  @override
+  String get tailscaleEnableDesc => '기기가 FlClash를 통해 직접 tailnet에 참여합니다';
+
+  @override
+  String get tailscaleAuthKey => '인증 키';
+
+  @override
+  String get tailscaleHostname => '호스트 이름';
+
+  @override
+  String get tailscaleEphemeral => '임시 노드';
+
+  @override
+  String get tailscaleEphemeralDesc => '연결이 끊기면 노드가 자동으로 사라지며 재인증이 필요 없습니다';
+
+  @override
+  String get tailscaleRoutes => '추가 경로';
+
+  @override
+  String tailscaleRoutesInvalid(String route) {
+    return '올바르지 않은 경로: $route';
+  }
+
+  @override
+  String get tailscaleTaildrop => 'Taildrop으로 파일 받기';
+
+  @override
+  String get tailscaleTaildropDesc =>
+      '탭하여 저장소 권한을 허용하세요(Android 11 이상은 모든 파일 액세스 권한 필요). 받은 파일은 설정된 폴더에 저장되며 폴더를 변경해도 기존 파일은 이동되지 않습니다.';
+
+  @override
+  String get tailscaleTaildropFolder => '받은 파일 폴더';
+
+  @override
+  String get tailscaleTaildropFolderInvalid =>
+      '/storage/emulated/0/Download/Taildrop 같은 절대 경로를 입력하거나 비워 두어 기본값으로 복원하세요.';
+
+  @override
+  String get tailscaleTaildropSettingsFailed =>
+      '저장소 설정을 열 수 없습니다. Android 설정에서 FlClash에 모든 파일 액세스 권한을 허용해 주세요.';
 }

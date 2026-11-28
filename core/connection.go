@@ -54,22 +54,25 @@ func handleClearDnsCache() {
 	dns.ClearAll()
 }
 
-// handleNetworkChanged is how the desktop host reports a new network, which
-// Android's NetworkObserver reports through handleResetNetwork. The epoch
-// moves so the probes left on the old network, which hang or were just
-// closed, give up their slots and their answers.
-func handleNetworkChanged() {
+func finishNetworkChange() {
 	handleClearDnsCache()
 	bumpRouteEpoch()
 }
 
+// handleNetworkChanged is how the desktop host reports a new network, which
+// Android's NetworkObserver reports through handleResetNetwork.
+func handleNetworkChanged() {
+	notifyTailscaleNetworkChanged("network-changed")
+	finishNetworkChange()
+}
+
 // A connection that went out over a network the device has left hangs until
 // TCP gives up on it, and so do the DNS clients' pooled connections and the
-// socket or QUIC connection a WireGuard, Hysteria2 or TUIC outbound shares.
+// socket or QUIC connection a WireGuard, Hysteria2, TUIC or Tailscale outbound shares.
 func handleResetNetwork() {
 	handleCloseConnections()
 	resetOutbounds()
-	handleNetworkChanged()
+	finishNetworkChange()
 }
 
 type networkResetter interface{ ResetNetwork() }
@@ -78,7 +81,7 @@ type networkResetter interface{ ResetNetwork() }
 func resetOutbounds() {
 	reset := make(map[networkResetter]struct{})
 	visit := func(proxy constant.Proxy) {
-		outbound, ok := proxy.Adapter().(networkResetter)
+		outbound, ok := unwrapAdapter(proxy.Adapter()).(networkResetter)
 		if !ok {
 			return
 		}

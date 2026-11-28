@@ -1421,5 +1421,27 @@
       }
     }
   },
-  "httpConditionTip": "Conditions on one field match any of them, on different fields all."
+  "httpConditionTip": "Conditions on one field match any of them, on different fields all.",
+  "tailscale": "Tailscale",
+  "tailscaleDesc": "Join tailnet via built-in outbound, no VPN conflict",
+  "tailscaleEnable": "Enable Tailscale",
+  "tailscaleEnableDesc": "Device joins the tailnet through FlClash itself",
+  "tailscaleAuthKey": "Auth key",
+  "tailscaleHostname": "Hostname",
+  "tailscaleEphemeral": "Ephemeral node",
+  "tailscaleEphemeralDesc": "Node disappears when disconnected, no re-auth needed",
+  "tailscaleRoutes": "Extra routes",
+  "tailscaleRoutesInvalid": "Invalid route: {route}",
+  "@tailscaleRoutesInvalid": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
+  "tailscaleTaildrop": "Receive files with Taildrop",
+  "tailscaleTaildropDesc": "Tap to grant storage access (All files access on Android 11+). Files are saved to the configured folder; existing files are not moved when you change it.",
+  "tailscaleTaildropFolder": "Received files folder",
+  "tailscaleTaildropFolderInvalid": "Enter an absolute folder path, such as /storage/emulated/0/Download/Taildrop, or leave empty to restore the default.",
+  "tailscaleTaildropSettingsFailed": "Could not open storage settings. Grant FlClash All files access in Android Settings."
 }

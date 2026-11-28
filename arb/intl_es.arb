@@ -1235,5 +1235,20 @@
   "selectHttpRequestHint": "Aquí aparecerán su solicitud, su respuesta y sus tiempos",
   "httpConditionShows": "Solicitudes mostradas: {count}",
   "httpConditionValuesIn": "{field} en la lista",
-  "httpConditionTip": "Las condiciones de un mismo campo se cumplen con una de ellas; las de campos distintos, todas."
+  "httpConditionTip": "Las condiciones de un mismo campo se cumplen con una de ellas; las de campos distintos, todas.",
+  "tailscale": "Tailscale",
+  "tailscaleDesc": "Únete a tu tailnet mediante el outbound integrado, sin conflictos de VPN",
+  "tailscaleEnable": "Activar Tailscale",
+  "tailscaleEnableDesc": "El dispositivo se une a la tailnet directamente desde FlClash",
+  "tailscaleAuthKey": "Clave de autenticación",
+  "tailscaleHostname": "Nombre de host",
+  "tailscaleEphemeral": "Nodo efímero",
+  "tailscaleEphemeralDesc": "El nodo desaparece al desconectarse sin requerir nueva autenticación",
+  "tailscaleRoutes": "Rutas adicionales",
+  "tailscaleRoutesInvalid": "Ruta no válida: {route}",
+  "tailscaleTaildrop": "Recibir archivos con Taildrop",
+  "tailscaleTaildropDesc": "Toca para conceder acceso al almacenamiento (acceso a todos los archivos en Android 11+). Los archivos se guardan en la carpeta configurada; al cambiarla no se mueven los existentes.",
+  "tailscaleTaildropFolder": "Carpeta de archivos recibidos",
+  "tailscaleTaildropFolderInvalid": "Introduce una ruta absoluta, como /storage/emulated/0/Download/Taildrop, o déjala vacía para restaurar el valor predeterminado.",
+  "tailscaleTaildropSettingsFailed": "No se pudo abrir la configuración de almacenamiento. Concede a FlClash acceso a todos los archivos en los ajustes de Android."
 }

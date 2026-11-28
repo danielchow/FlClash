@@ -18,10 +18,13 @@ import java.net.Inet6Address
 import java.net.InetAddress
 import java.util.concurrent.ConcurrentHashMap
 
-private data class NetworkInfo(
-    @Volatile var losingUntilMillis: Long = 0,
-    @Volatile var dnsList: List<InetAddress> = emptyList(),
-) {
+private class NetworkInfo {
+    @Volatile
+    var losingUntilMillis: Long = 0
+
+    @Volatile
+    var link: LinkSnapshot? = null
+
     val priorityPenalty: Int
         get() = if (losingUntilMillis > System.currentTimeMillis()) 10 else 0
 }
@@ -37,8 +40,7 @@ object NetworkObserver {
     private val handler by lazy {
         Handler(HandlerThread("NetworkObserve").apply { start() }.looper)
     }
-    private var currentDnsList = listOf<String>()
-    private var currentNetwork: Network? = null
+    private val state = NetworkObserverState()
     private var started = false
 
     private val request = NetworkRequest.Builder().apply {
@@ -52,7 +54,12 @@ object NetworkObserver {
 
     private val callback = object : ConnectivityManager.NetworkCallback() {
         override fun onAvailable(network: Network) {
-            networkInfos[network] = NetworkInfo()
+            val info = networkInfos.computeIfAbsent(network) { NetworkInfo() }
+            if (info.link == null) {
+                info.link = runCatching { connectivity?.getLinkProperties(network) }
+                    .getOrNull()
+                    ?.toSnapshot()
+            }
             scheduleUpdateDns()
         }
 
@@ -75,15 +82,14 @@ object NetworkObserver {
         }
 
         override fun onLinkPropertiesChanged(network: Network, linkProperties: LinkProperties) {
-            networkInfos[network]?.dnsList = linkProperties.dnsServers
+            val info = networkInfos.computeIfAbsent(network) { NetworkInfo() }
+            info.link = linkProperties.toSnapshot()
             scheduleUpdateDns()
         }
     }
 
     private val updateDnsTask = Runnable(::updateDns)
 
-    // A switch arrives as a burst, and a network that just came up has no DNS
-    // until its link properties follow; the Core flushes its cache per list.
     private fun scheduleUpdateDns() {
         handler.removeCallbacks(updateDnsTask)
         handler.postDelayed(updateDnsTask, DNS_UPDATE_DELAY_MILLIS)
@@ -119,28 +125,45 @@ object NetworkObserver {
     @Synchronized
     private fun updateDns() {
         val preferred = networkInfos.entries.minByOrNull(::networkPriority)
-        val dnsList = preferred
-            ?.value
-            ?.dnsList
-            .orEmpty()
-            .map { address -> address.asSocketAddressText(DNS_PORT) }
-            .distinct()
-        if (dnsList != currentDnsList) {
-            currentDnsList = dnsList
+        val actions = state.reconcile(
+            preferredNetworkId = preferred?.key?.networkHandle,
+            link = preferred?.value?.link,
+        )
+        actions.dnsList?.let { dnsList ->
             Core.updateDNS(dnsList.joinToString(","))
         }
-        val network = preferred?.key ?: return
-        // Sockets protected onto the network we left stay bound to it; closing
-        // them makes apps reconnect now instead of after a TCP timeout.
-        if (currentNetwork != null && currentNetwork != network) {
+        actions.interfaceUpdate?.let { update ->
+            Core.updateNetworkInterface(update.interfaceName, update.gateway, update.notify)
+        }
+        if (actions.resetNetwork) {
             Core.resetNetwork()
         }
-        currentNetwork = network
     }
 }
 
 private const val DNS_PORT = 53
 private const val DNS_UPDATE_DELAY_MILLIS = 200L
+
+private fun LinkProperties.toSnapshot(): LinkSnapshot {
+    val dnsList = dnsServers
+        .map { address -> address.asSocketAddressText(DNS_PORT) }
+        .distinct()
+    val candidates = routes.map { route ->
+        RouteCandidate(
+            isDefaultRoute = route.isDefaultRoute,
+            hasGateway = Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || route.hasGateway(),
+            gateway = route.gateway,
+        )
+    }
+    val addresses = linkAddresses.map { it.address }
+    return LinkSnapshot(
+        dnsList = dnsList,
+        interfaceName = interfaceName.orEmpty(),
+        defaultGateway = selectDefaultIpv4Gateway(candidates),
+        routableAddresses = extractRoutableAddresses(addresses),
+        linkAddresses = addresses.mapNotNull { it.hostAddress }.toSet(),
+    )
+}
 
 private fun InetAddress.asSocketAddressText(port: Int): String = when (this) {
     is Inet6Address -> "[$hostAddress]:$port"

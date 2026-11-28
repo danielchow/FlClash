@@ -4285,4 +4285,57 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get httpConditionTip =>
       'Условия по одному полю объединяются через «или», по разным полям — через «и».';
+
+  @override
+  String get tailscale => 'Tailscale';
+
+  @override
+  String get tailscaleDesc =>
+      'Подключение к tailnet через встроенный исходящий прокси без конфликта VPN';
+
+  @override
+  String get tailscaleEnable => 'Включить Tailscale';
+
+  @override
+  String get tailscaleEnableDesc =>
+      'Устройство подключается к tailnet напрямую через FlClash';
+
+  @override
+  String get tailscaleAuthKey => 'Ключ авторизации';
+
+  @override
+  String get tailscaleHostname => 'Имя хоста';
+
+  @override
+  String get tailscaleEphemeral => 'Эфемерный узел';
+
+  @override
+  String get tailscaleEphemeralDesc =>
+      'Узел удаляется после отключения, повторная авторизация не требуется';
+
+  @override
+  String get tailscaleRoutes => 'Дополнительные маршруты';
+
+  @override
+  String tailscaleRoutesInvalid(String route) {
+    return 'Недопустимый маршрут: $route';
+  }
+
+  @override
+  String get tailscaleTaildrop => 'Приём файлов через Taildrop';
+
+  @override
+  String get tailscaleTaildropDesc =>
+      'Нажмите, чтобы выдать доступ к хранилищу (на Android 11+ требуется доступ ко всем файлам). Файлы сохраняются в выбранную папку; при её смене существующие файлы не переносятся.';
+
+  @override
+  String get tailscaleTaildropFolder => 'Папка для принятых файлов';
+
+  @override
+  String get tailscaleTaildropFolderInvalid =>
+      'Введите абсолютный путь, например /storage/emulated/0/Download/Taildrop, или оставьте пустым для значения по умолчанию.';
+
+  @override
+  String get tailscaleTaildropSettingsFailed =>
+      'Не удалось открыть настройки хранилища. Выдайте FlClash доступ ко всем файлам в настройках Android.';
 }

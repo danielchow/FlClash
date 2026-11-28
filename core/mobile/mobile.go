@@ -95,6 +95,10 @@ func UpdateDns(value string) {
 	core.UpdateDns(value)
 }
 
+func UpdateNetworkInterface(ifName, gateway string, notify bool) {
+	core.UpdateNetworkInterface(ifName, gateway, notify)
+}
+
 func ResetNetwork() {
 	core.ResetNetwork()
 }

@@ -20,6 +20,8 @@ import (
 	"github.com/metacubex/mihomo/dns"
 	"github.com/metacubex/mihomo/listener/sing_tun"
 	"github.com/metacubex/mihomo/log"
+	"github.com/metacubex/tailscale/net/netmon"
+	"github.com/metacubex/tailscale/net/netns"
 )
 
 type TunCallbacks interface {
@@ -49,6 +51,7 @@ func (th *TunHandler) start(fd int, stack, address, dns, options string) bool {
 	th.initHook()
 	th.mu.Unlock()
 	socketProtection.activate(th.callbacks.Protect)
+	markTailscaleTunStarted()
 
 	// t.Start runs outside th.mu on purpose: a socket opened anywhere inside
 	// Start reaches the hooks on this very goroutine, and the owner lookup's
@@ -125,6 +128,7 @@ func init() {
 		socketProtection.guard(conn)
 		return nil
 	}
+	netns.SetAndroidRawConnControlFunc(dialer.DefaultSocketHook)
 }
 
 func installHooks() {
@@ -259,6 +263,9 @@ func StartTun(callbacks TunCallbacks, fd int, stack, address, dns, options strin
 		handleResetConnections()
 		bumpRouteEpoch()
 	}
+	safeGo("tailscaleTunStarted", func() {
+		notifyTailscaleNetworkChanged("tun-started")
+	})
 	return true
 }
 
@@ -379,6 +386,15 @@ func SetMitmPressure(level int32) {}
 func UpdateDns(value string) {
 	defer recoverExport("updateDns")
 	handleUpdateDns(value)
+}
+
+func UpdateNetworkInterface(ifName, gateway string, notify bool) {
+	defer recoverExport("updateNetworkInterface")
+	netmon.UpdateLastKnownDefaultRouteInterface(ifName)
+	netmon.UpdateLastKnownDefaultGateway(gateway)
+	if notify {
+		safeGo("tailscaleNetmon", injectTailscaleNetmonEvent)
+	}
 }
 
 func ResetNetwork() {

@@ -216,6 +216,11 @@ class App extends AppIconSource {
     return methodChannel.invokeMethod<bool>('openAppSettings');
   }
 
+  Future<bool?> openTaildropStorageSettings() async {
+    if (!Platform.isAndroid) return false;
+    return methodChannel.invokeMethod<bool>('openTaildropStorageSettings');
+  }
+
   Future<({bool user, bool system, bool root})> locateCaCertificate(
     List<int> der,
   ) async {

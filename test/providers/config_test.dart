@@ -183,6 +183,26 @@ void main() {
     });
   });
 
+  group('TailscaleSetting provider', () {
+    test('default values', () {
+      final value = container.read(tailscaleSettingProvider);
+      expect(value.enable, isFalse);
+      expect(value.hostname, 'flclash');
+      expect(value.dropDir, defaultTailscaleDropDir);
+    });
+
+    test('can update state and composes into configProvider', () {
+      const updated = TailscaleProps(
+        enable: true,
+        hostname: 'pixel',
+        routes: ['10.20.0.0/16'],
+      );
+      container.read(tailscaleSettingProvider.notifier).update((_) => updated);
+      expect(container.read(tailscaleSettingProvider), updated);
+      expect(container.read(configProvider).tailscaleProps, updated);
+    });
+  });
+
   group('configProvider (composite)', () {
     test('composes all sub-providers with defaults', () {
       final config = container.read(configProvider);
@@ -249,7 +269,7 @@ void main() {
     test('produces correct overrides', () {
       const config = Config(themeProps: ThemeProps(), currentProfileId: 7);
       final overrides = buildConfigOverrides(config);
-      expect(overrides.length, 11);
+      expect(overrides.length, 12);
 
       final overrideContainer = ProviderContainer(overrides: overrides);
       addTearDown(overrideContainer.dispose);

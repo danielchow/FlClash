@@ -7,6 +7,7 @@ import 'clash_config.dart';
 import 'common.dart';
 import 'core.dart';
 import 'profile.dart';
+import 'tailscale.dart';
 
 part 'generated/state.freezed.dart';
 part 'generated/state.g.dart';
@@ -220,6 +221,8 @@ abstract class MakeRealProfileState with _$MakeRealProfileState {
     String? defaultExitTarget,
     @Default(false) bool safeMode,
     @Default([]) List<MitmModuleSource> mitmModules,
+    @Default(defaultTailscaleProps) TailscaleProps tailscaleProps,
+    @Default(true) bool enableTaildrop,
   }) = _MakeRealProfileState;
 }
 

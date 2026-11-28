@@ -260,6 +260,24 @@ Future<RealProfile> _makeRealProfileTask(MakeRealProfileState data) async {
       ...privateRouteAddress,
     ];
   }
+  if (data.tailscaleProps.enable) {
+    final tsCidrs = tailscaleIncludedCidrs(data.tailscaleProps);
+    if (tun['route-exclude-address'] case final List excluded
+        when excluded.isNotEmpty) {
+      tun['route-exclude-address'] = subtractCidrs(
+        excluded.map((item) => item.toString()),
+        tsCidrs,
+        wholeWhenEmpty: false,
+      );
+    }
+    if (tun['route-address'] case final List included
+        when included.isNotEmpty) {
+      tun['route-address'] = mergeDesktopTunRouteAddresses(
+        included.map((item) => item.toString()).toList(),
+        tsCidrs,
+      );
+    }
+  }
   if (data.defaultTunDnsMode case final mode?
       when tun['dns-mode'] == null || tun['dns-mode'] == '') {
     tun['dns-mode'] = mode;
@@ -429,8 +447,13 @@ Future<RealProfile> _makeRealProfileTask(MakeRealProfileState data) async {
           ),
         );
   rawConfig['rules'] = [...mitmRules, ...rules];
-  final yaml = await _encodeYaml(Map<String, dynamic>.from(rawConfig));
-  return (yaml: yaml, md5: yaml.toMd5(), counts: configCountsOf(rawConfig));
+  final finalConfig = applyTailscale(
+    Map<String, dynamic>.from(rawConfig),
+    data.tailscaleProps,
+    enableTaildrop: data.enableTaildrop,
+  );
+  final yaml = await _encodeYaml(finalConfig);
+  return (yaml: yaml, md5: yaml.toMd5(), counts: configCountsOf(finalConfig));
 }
 
 typedef ShakingStoreArgs = ({

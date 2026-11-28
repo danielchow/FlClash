@@ -19,7 +19,7 @@ import (
 
 // What makes a profile large stays in the Core; the overlay the host sends
 // back replaces every other section.
-var profileBaseSections = []string{"proxies", "proxy-groups", "sub-rules"}
+var profileBaseSections = []string{"proxy-groups", "sub-rules"}
 
 func handleGetProfileBase(params PathParams) (*ProfileBase, error) {
 	defer scheduleLoadMemoryRelease()
@@ -146,6 +146,13 @@ func mergeProfileBase(base *SetupBase) (*yaml.Node, error) {
 			setMappingValue(root, key, value)
 		}
 	}
+	proxies, err := mergeProxies(mappingValue(root, "proxies"), mappingValue(profile, "proxies"))
+	if err != nil {
+		return nil, err
+	}
+	if proxies != nil {
+		setMappingValue(root, "proxies", proxies)
+	}
 	rules, err := appendRules(mappingValue(root, "rules"), mappingValue(profile, "rules"))
 	if err != nil {
 		return nil, err
@@ -216,6 +223,48 @@ func setMappingValue(mapping *yaml.Node, key string, value *yaml.Node) {
 		&yaml.Node{Kind: yaml.ScalarNode, Tag: "!!str", Value: key},
 		value,
 	)
+}
+
+func proxyNodeName(node *yaml.Node) (string, bool) {
+	node = resolveAlias(node)
+	if node == nil || node.Kind != yaml.MappingNode {
+		return "", false
+	}
+	name := resolveAlias(mappingValue(node, "name"))
+	if name == nil || name.Kind != yaml.ScalarNode || name.Value == "" {
+		return "", false
+	}
+	return name.Value, true
+}
+
+func mergeProxies(overlay, profile *yaml.Node) (*yaml.Node, error) {
+	overlay, profile = resolveAlias(overlay), resolveAlias(profile)
+	if overlay == nil || isNull(overlay) || (overlay.Kind == yaml.SequenceNode && len(overlay.Content) == 0) {
+		return profile, nil
+	}
+	if profile == nil || isNull(profile) {
+		return overlay, nil
+	}
+	if overlay.Kind != yaml.SequenceNode || profile.Kind != yaml.SequenceNode {
+		return nil, fmt.Errorf("line %d: proxies must be a list", profile.Line)
+	}
+	overlayNames := make(map[string]struct{}, len(overlay.Content))
+	for _, item := range overlay.Content {
+		if name, ok := proxyNodeName(item); ok {
+			overlayNames[name] = struct{}{}
+		}
+	}
+	content := make([]*yaml.Node, 0, len(profile.Content)+len(overlay.Content))
+	for _, item := range profile.Content {
+		if name, ok := proxyNodeName(item); ok {
+			if _, replaced := overlayNames[name]; replaced {
+				continue
+			}
+		}
+		content = append(content, item)
+	}
+	content = append(content, overlay.Content...)
+	return &yaml.Node{Kind: yaml.SequenceNode, Tag: "!!seq", Content: content}, nil
 }
 
 // The overlay's rules are the ones the host adds in front of the profile's.

@@ -19,6 +19,12 @@ object Core {
         dns: String,
     ) = Mobile.updateDns(dns)
 
+    fun updateNetworkInterface(
+        ifName: String,
+        gateway: String,
+        notify: Boolean,
+    ) = Mobile.updateNetworkInterface(ifName, gateway, notify)
+
     fun resetNetwork() = Mobile.resetNetwork()
 
     private fun parseInetSocketAddress(address: String): InetSocketAddress {

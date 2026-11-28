@@ -264,6 +264,10 @@ class AppPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware 
                 result.success(openAppSettings())
             }
 
+            "openTaildropStorageSettings" -> {
+                onMainThread { result.success(openTaildropStorageSettings()) }
+            }
+
             "getLastExitInfo" -> reply(result) {
                 GlobalState.lastExitInfo()
             }
@@ -594,6 +598,27 @@ class AppPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware 
             QuickAction.TOGGLE -> R.drawable.ic_shortcut_toggle
         }
 
+    private fun openTaildropStorageSettings(): Boolean {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val appIntent = Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION).apply {
+                data = "package:${GlobalState.application.packageName}".toUri()
+            }
+            return startSettings(appIntent) ||
+                startSettings(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION))
+        }
+        val activity = activity ?: return false
+        return try {
+            ActivityCompat.requestPermissions(
+                activity,
+                arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
+                TAILDROP_STORAGE_REQUEST_CODE,
+            )
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
     private fun openAppSettings(): Boolean {
         val activity = activity ?: return false
         return try {
@@ -883,6 +908,8 @@ class AppPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware 
             true
         }
 
+        TAILDROP_STORAGE_REQUEST_CODE -> true
+
         else -> false
     }
 
@@ -892,6 +919,7 @@ class AppPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware 
         const val NOTIFICATION_PERMISSION_REQUEST_CODE = 1002
         const val INSTALLED_APPS_PERMISSION_REQUEST_CODE = 1003
         const val LOCAL_NETWORK_PERMISSION_REQUEST_CODE = 1004
+        const val TAILDROP_STORAGE_REQUEST_CODE = 1005
         const val INSTALL_STATUS_ACTION = "${Components.PACKAGE_NAME}.action.INSTALL_STATUS"
     }
 }

@@ -412,3 +412,53 @@ func TestEncodeConfigMappingKeepsEveryKeyAfterAnOpenEndedScalar(t *testing.T) {
 		t.Errorf("decoded %d rules, want all %d in order", len(decoded.Rules), len(rules))
 	}
 }
+
+func TestLoadConfigWithBaseMergesOverlayProxiesAndReplacesAliasAndMergeCollisions(t *testing.T) {
+	const profileWithCollisions = `x-defaults: &ts_defaults {type: socks5, server: 127.0.0.1, port: 1080}
+x-node: &colliding {name: OVERLAY-ALIAS, type: socks5, server: 127.0.0.2, port: 1080}
+x-proxies: &all_proxies
+  - {<<: *ts_defaults, name: kept}
+  - {<<: *ts_defaults, name: FLCLASH-TAILSCALE}
+  - *colliding
+proxies: *all_proxies
+rules:
+  - MATCH,kept
+`
+	path := writeBaseProfile(t, profileWithCollisions)
+	base, err := handleGetProfileBase(PathParams{Path: path})
+	if err != nil {
+		t.Fatalf("handleGetProfileBase = %v", err)
+	}
+	overlay := overlayOf(t, base, []string{"IP-CIDR,100.64.0.0/10,FLCLASH-TAILSCALE,no-resolve"}, map[string]any{
+		"proxies": []map[string]any{
+			{"name": "FLCLASH-TAILSCALE", "type": "socks5", "server": "127.0.0.10", "port": 2080},
+			{"name": "OVERLAY-ALIAS", "type": "socks5", "server": "127.0.0.11", "port": 2081},
+			{"name": "OVERLAY-NEW", "type": "socks5", "server": "127.0.0.12", "port": 2082},
+		},
+	})
+	configPath := filepath.Join(t.TempDir(), "config.yaml")
+
+	cfg, err := loadConfigWithBase(&SetupBase{Path: path, Overlay: overlay}, configPath)
+	if err != nil {
+		t.Fatalf("loadConfigWithBase = %v", err)
+	}
+	for _, name := range []string{"kept", "FLCLASH-TAILSCALE", "OVERLAY-ALIAS", "OVERLAY-NEW"} {
+		if cfg.Proxies[name] == nil {
+			t.Errorf("proxy %s missing after merge", name)
+		}
+	}
+	if got := cfg.Proxies["FLCLASH-TAILSCALE"].Addr(); got != "127.0.0.10:2080" {
+		t.Errorf("FLCLASH-TAILSCALE addr = %s, want overlay replacement", got)
+	}
+	if got := cfg.Proxies["OVERLAY-ALIAS"].Addr(); got != "127.0.0.11:2081" {
+		t.Errorf("OVERLAY-ALIAS addr = %s, want overlay replacement", got)
+	}
+
+	reloaded, err := loadConfig(configPath)
+	if err != nil {
+		t.Fatalf("standalone reload of config.yaml failed: %v", err)
+	}
+	if reloaded.Proxies["FLCLASH-TAILSCALE"] == nil || reloaded.Proxies["OVERLAY-NEW"] == nil {
+		t.Fatalf("standalone config.yaml lost merged overlay proxies")
+	}
+}

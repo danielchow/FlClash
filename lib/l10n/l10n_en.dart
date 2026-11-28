@@ -4288,4 +4288,57 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get httpConditionTip =>
       'Conditions on one field match any of them, on different fields all.';
+
+  @override
+  String get tailscale => 'Tailscale';
+
+  @override
+  String get tailscaleDesc =>
+      'Join tailnet via built-in outbound, no VPN conflict';
+
+  @override
+  String get tailscaleEnable => 'Enable Tailscale';
+
+  @override
+  String get tailscaleEnableDesc =>
+      'Device joins the tailnet through FlClash itself';
+
+  @override
+  String get tailscaleAuthKey => 'Auth key';
+
+  @override
+  String get tailscaleHostname => 'Hostname';
+
+  @override
+  String get tailscaleEphemeral => 'Ephemeral node';
+
+  @override
+  String get tailscaleEphemeralDesc =>
+      'Node disappears when disconnected, no re-auth needed';
+
+  @override
+  String get tailscaleRoutes => 'Extra routes';
+
+  @override
+  String tailscaleRoutesInvalid(String route) {
+    return 'Invalid route: $route';
+  }
+
+  @override
+  String get tailscaleTaildrop => 'Receive files with Taildrop';
+
+  @override
+  String get tailscaleTaildropDesc =>
+      'Tap to grant storage access (All files access on Android 11+). Files are saved to the configured folder; existing files are not moved when you change it.';
+
+  @override
+  String get tailscaleTaildropFolder => 'Received files folder';
+
+  @override
+  String get tailscaleTaildropFolderInvalid =>
+      'Enter an absolute folder path, such as /storage/emulated/0/Download/Taildrop, or leave empty to restore the default.';
+
+  @override
+  String get tailscaleTaildropSettingsFailed =>
+      'Could not open storage settings. Grant FlClash All files access in Android Settings.';
 }

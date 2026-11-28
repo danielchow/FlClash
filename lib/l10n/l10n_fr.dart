@@ -4338,4 +4338,57 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get httpConditionTip =>
       'Les conditions d’un même champ en demandent une seule, celles de champs différents toutes.';
+
+  @override
+  String get tailscale => 'Tailscale';
+
+  @override
+  String get tailscaleDesc =>
+      'Rejoindre le tailnet via la sortie intégrée, sans conflit VPN';
+
+  @override
+  String get tailscaleEnable => 'Activer Tailscale';
+
+  @override
+  String get tailscaleEnableDesc =>
+      'L’appareil rejoint le tailnet directement via FlClash';
+
+  @override
+  String get tailscaleAuthKey => 'Clé d’authentification';
+
+  @override
+  String get tailscaleHostname => 'Nom d’hôte';
+
+  @override
+  String get tailscaleEphemeral => 'Nœud éphémère';
+
+  @override
+  String get tailscaleEphemeralDesc =>
+      'Le nœud disparaît à la déconnexion sans réauthentification';
+
+  @override
+  String get tailscaleRoutes => 'Routes supplémentaires';
+
+  @override
+  String tailscaleRoutesInvalid(String route) {
+    return 'Route invalide : $route';
+  }
+
+  @override
+  String get tailscaleTaildrop => 'Recevoir des fichiers avec Taildrop';
+
+  @override
+  String get tailscaleTaildropDesc =>
+      'Touchez pour accorder l’accès au stockage (accès à tous les fichiers sur Android 11+). Les fichiers sont enregistrés dans le dossier configuré ; le modifier ne déplace pas les fichiers existants.';
+
+  @override
+  String get tailscaleTaildropFolder => 'Dossier des fichiers reçus';
+
+  @override
+  String get tailscaleTaildropFolderInvalid =>
+      'Saisissez un chemin absolu tel que /storage/emulated/0/Download/Taildrop, ou laissez vide pour rétablir la valeur par défaut.';
+
+  @override
+  String get tailscaleTaildropSettingsFailed =>
+      'Impossible d’ouvrir les paramètres de stockage. Accordez à FlClash l’accès à tous les fichiers dans les paramètres Android.';
 }
