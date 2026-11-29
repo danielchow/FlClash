@@ -4717,4 +4717,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get portForwardNetworkTcpUdp => 'TCP + UDP';
+
+  @override
+  String get taildropShareTitle => 'Envoyer via Taildrop';
+
+  @override
+  String taildropShareFilesSummary(int count, String size) {
+    return '$count fichiers · $size';
+  }
+
+  @override
+  String taildropShareMoreFiles(int count) {
+    return '+ $count autres';
+  }
+
+  @override
+  String taildropShareSkippedFiles(int count) {
+    return '$count élément(s) illisible(s) ignoré(s).';
+  }
+
+  @override
+  String get taildropShareReadFailed =>
+      'Impossible de lire les fichiers partagés.';
+
+  @override
+  String get taildropShareTailscaleDisabled =>
+      'Activez Tailscale pour envoyer des fichiers partagés vers vos appareils.';
+
+  @override
+  String get taildropShareSafeMode =>
+      'L’envoi via Taildrop est désactivé en mode sans échec.';
 }

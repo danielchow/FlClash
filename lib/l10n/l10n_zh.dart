@@ -4401,4 +4401,31 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get portForwardNetworkTcpUdp => 'TCP + UDP';
+
+  @override
+  String get taildropShareTitle => '通过 Taildrop 发送';
+
+  @override
+  String taildropShareFilesSummary(int count, String size) {
+    return '$count 个文件 · $size';
+  }
+
+  @override
+  String taildropShareMoreFiles(int count) {
+    return '另有 $count 个文件';
+  }
+
+  @override
+  String taildropShareSkippedFiles(int count) {
+    return '已跳过 $count 个无法读取的项目。';
+  }
+
+  @override
+  String get taildropShareReadFailed => '无法读取分享的文件。';
+
+  @override
+  String get taildropShareTailscaleDisabled => '启用 Tailscale 后即可向你的设备发送文件。';
+
+  @override
+  String get taildropShareSafeMode => '安全模式下已禁用 Taildrop 分享发送。';
 }

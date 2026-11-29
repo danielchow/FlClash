@@ -1346,5 +1346,12 @@
   "portForwardConflict": "Адрес прослушивания конфликтует с правилом «{rule}».",
   "portForwardNetworkTcp": "TCP",
   "portForwardNetworkUdp": "UDP",
-  "portForwardNetworkTcpUdp": "TCP + UDP"
+  "portForwardNetworkTcpUdp": "TCP + UDP",
+  "taildropShareTitle": "Отправить через Taildrop",
+  "taildropShareFilesSummary": "{count} файлов · {size}",
+  "taildropShareMoreFiles": "И ещё {count}",
+  "taildropShareSkippedFiles": "Пропущено нечитаемых элементов: {count}.",
+  "taildropShareReadFailed": "Не удалось прочитать переданные файлы.",
+  "taildropShareTailscaleDisabled": "Включите Tailscale, чтобы отправлять файлы на ваши устройства.",
+  "taildropShareSafeMode": "Отправка через Taildrop отключена в безопасном режиме."
 }

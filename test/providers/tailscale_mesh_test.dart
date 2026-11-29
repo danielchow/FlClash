@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -414,6 +415,38 @@ void main() {
           .read(taildropTransfersProvider)
           .firstWhere((item) => item.transferId == 'tx-live');
       expect(failed.status, TaildropTransferStatus.failed);
+
+      final shareBatchDir = Directory(p.join(tempHome.path, 'batch-share-1'));
+      await shareBatchDir.create(recursive: true);
+      final sharedA = File(p.join(shareBatchDir.path, 'item-0.bin'));
+      final sharedB = File(p.join(shareBatchDir.path, 'item-1.bin'));
+      await sharedA.writeAsString('alpha');
+      await sharedB.writeAsString('beta');
+
+      fake.sendFileError = null;
+      fake.onBeforeSendFileError = null;
+      final queued = <String>[];
+      final sentIds = await transfers.sendLocalFiles(
+        peer: peer,
+        showBanner: false,
+        files: [
+          SharedTaildropFile(path: sharedA.path, name: 'alpha.txt', size: 5),
+          SharedTaildropFile(path: sharedB.path, name: 'beta.txt', size: 4),
+        ],
+        onQueued: (ids) {
+          queued.addAll(ids);
+          unawaited(transfers.cancelTransfer(ids[1]));
+        },
+      );
+      expect(sentIds.length, 2);
+      expect(queued, sentIds);
+      expect(await shareBatchDir.exists(), isFalse);
+      final stateById = {
+        for (final item in container.read(taildropTransfersProvider))
+          item.transferId: item,
+      };
+      expect(stateById[sentIds[0]]?.status, TaildropTransferStatus.done);
+      expect(stateById[sentIds[1]]?.status, TaildropTransferStatus.cancelled);
     },
   );
 }

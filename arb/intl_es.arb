@@ -1346,5 +1346,12 @@
   "portForwardConflict": "La dirección de escucha entra en conflicto con la regla \"{rule}\".",
   "portForwardNetworkTcp": "TCP",
   "portForwardNetworkUdp": "UDP",
-  "portForwardNetworkTcpUdp": "TCP + UDP"
+  "portForwardNetworkTcpUdp": "TCP + UDP",
+  "taildropShareTitle": "Enviar con Taildrop",
+  "taildropShareFilesSummary": "{count} archivos · {size}",
+  "taildropShareMoreFiles": "+ {count} más",
+  "taildropShareSkippedFiles": "Se omitieron {count} elemento(s) ilegibles.",
+  "taildropShareReadFailed": "No se pudieron leer los archivos compartidos.",
+  "taildropShareTailscaleDisabled": "Activa Tailscale para enviar archivos compartidos a tus dispositivos.",
+  "taildropShareSafeMode": "El envío por Taildrop está desactivado en modo seguro."
 }

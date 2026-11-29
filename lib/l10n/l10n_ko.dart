@@ -4530,4 +4530,32 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get portForwardNetworkTcpUdp => 'TCP + UDP';
+
+  @override
+  String get taildropShareTitle => 'Taildrop으로 보내기';
+
+  @override
+  String taildropShareFilesSummary(int count, String size) {
+    return '$count개 파일 · $size';
+  }
+
+  @override
+  String taildropShareMoreFiles(int count) {
+    return '외 $count개';
+  }
+
+  @override
+  String taildropShareSkippedFiles(int count) {
+    return '읽을 수 없는 항목 $count개를 건너뛰었습니다.';
+  }
+
+  @override
+  String get taildropShareReadFailed => '공유된 파일을 읽을 수 없습니다.';
+
+  @override
+  String get taildropShareTailscaleDisabled =>
+      '공유된 파일을 기기로 보내려면 Tailscale을 활성화하세요.';
+
+  @override
+  String get taildropShareSafeMode => '안전 모드에서는 Taildrop 전송이 비활성화됩니다.';
 }

@@ -1638,5 +1638,36 @@
   },
   "portForwardNetworkTcp": "TCP",
   "portForwardNetworkUdp": "UDP",
-  "portForwardNetworkTcpUdp": "TCP + UDP"
+  "portForwardNetworkTcpUdp": "TCP + UDP",
+  "taildropShareTitle": "Send via Taildrop",
+  "taildropShareFilesSummary": "{count} files · {size}",
+  "@taildropShareFilesSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "taildropShareMoreFiles": "+ {count} more",
+  "@taildropShareMoreFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taildropShareSkippedFiles": "{count} unreadable item(s) skipped.",
+  "@taildropShareSkippedFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taildropShareReadFailed": "Unable to read the shared file(s).",
+  "taildropShareTailscaleDisabled": "Enable Tailscale to send shared files to your devices.",
+  "taildropShareSafeMode": "Taildrop sharing is disabled in safe mode."
 }

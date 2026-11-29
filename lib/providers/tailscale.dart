@@ -263,6 +263,7 @@ class TailscalePeerPings extends _$TailscalePeerPings {
 class TaildropTransfers extends _$TaildropTransfers {
   final _desktopDrain = DesktopTaildropDrain();
   final _drainedPaths = <String, String>{};
+  final _cancelledIds = <String>{};
 
   @override
   List<TaildropTransfer> build() => const [];
@@ -466,6 +467,53 @@ class TaildropTransfers extends _$TaildropTransfers {
       return;
     }
     final android = isAndroid ?? system.isAndroid;
+    await _sendSources(
+      peer: peer,
+      sources: [
+        for (final file in files)
+          (name: file.name, openRead: file.readAsByteStream),
+      ],
+      showBanner: showBanner,
+      onStaged: () async {
+        if (android) {
+          await picker.clearTemporaryFiles();
+        }
+      },
+    );
+  }
+
+  Future<List<String>> sendLocalFiles({
+    required TailscalePeer peer,
+    required List<SharedTaildropFile> files,
+    bool showBanner = true,
+    void Function(List<String> transferIds)? onQueued,
+  }) async {
+    if (files.isEmpty) {
+      return const [];
+    }
+    return _sendSources(
+      peer: peer,
+      sources: [
+        for (final file in files)
+          (name: file.name, openRead: () => File(file.path).openRead()),
+      ],
+      showBanner: showBanner,
+      onStaged: () => cleanupSharedTaildropFiles(files),
+      onQueued: onQueued,
+    );
+  }
+
+  Future<List<String>> _sendSources({
+    required TailscalePeer peer,
+    required List<({String name, Stream<List<int>> Function() openRead})>
+    sources,
+    required bool showBanner,
+    Future<void> Function()? onStaged,
+    void Function(List<String> transferIds)? onQueued,
+  }) async {
+    if (sources.isEmpty) {
+      return const [];
+    }
     final outboxDir = Directory(await appPath.taildropOutboxDirPath);
     await outboxDir.create(recursive: true);
 
@@ -481,21 +529,21 @@ class TaildropTransfers extends _$TaildropTransfers {
         >[];
 
     try {
-      for (final file in files) {
-        final safeName = _sanitizeFileName(file.name);
+      for (final source in sources) {
+        final safeName = _sanitizeFileName(source.name);
         final transferId = 'tx-$uniqueId';
         final stagedName = '$transferId.bin';
         final stagedFile = File(p.join(outboxDir.path, stagedName));
         final sink = stagedFile.openWrite();
         var written = 0;
         try {
-          await for (final chunk in file.readAsByteStream()) {
+          await for (final chunk in source.openRead()) {
             sink.add(chunk);
             written += chunk.length;
           }
           await sink.flush();
           await sink.close();
-        } catch (error) {
+        } catch (_) {
           await sink.close();
           await stagedFile.safeDelete();
           rethrow;
@@ -514,23 +562,56 @@ class TaildropTransfers extends _$TaildropTransfers {
       }
       rethrow;
     } finally {
-      if (android) {
-        await picker.clearTemporaryFiles();
+      if (onStaged != null) {
+        await onStaged();
       }
     }
 
+    final transferIds = [for (final item in stagedBatch) item.transferId];
+    final now = DateTime.now().toUtc();
     for (final item in stagedBatch) {
-      final initial = TaildropTransfer(
-        transferId: item.transferId,
-        direction: TaildropTransferDirection.send,
-        status: TaildropTransferStatus.sending,
-        fileName: item.fileName,
-        peerId: peer.id,
-        peerName: peer.displayName,
-        totalBytes: item.totalBytes,
-        time: DateTime.now().toUtc(),
+      _upsert(
+        TaildropTransfer(
+          transferId: item.transferId,
+          direction: TaildropTransferDirection.send,
+          status: TaildropTransferStatus.sending,
+          fileName: item.fileName,
+          peerId: peer.id,
+          peerName: peer.displayName,
+          totalBytes: item.totalBytes,
+          time: now,
+        ),
       );
-      _upsert(initial);
+    }
+    onQueued?.call(transferIds);
+
+    for (final item in stagedBatch) {
+      final initial = state.firstWhere(
+        (entry) => entry.transferId == item.transferId,
+        orElse: () => TaildropTransfer(
+          transferId: item.transferId,
+          direction: TaildropTransferDirection.send,
+          status: TaildropTransferStatus.sending,
+          fileName: item.fileName,
+          peerId: peer.id,
+          peerName: peer.displayName,
+          totalBytes: item.totalBytes,
+          time: DateTime.now().toUtc(),
+        ),
+      );
+      if (_cancelledIds.remove(item.transferId)) {
+        await item.stagedFile.safeDelete();
+        if (ref.mounted) {
+          _upsert(
+            initial.copyWith(
+              status: TaildropTransferStatus.cancelled,
+              error: '',
+              time: DateTime.now().toUtc(),
+            ),
+          );
+        }
+        continue;
+      }
       try {
         final done = await ref
             .read(coreHandlerProvider)
@@ -541,6 +622,7 @@ class TaildropTransfers extends _$TaildropTransfers {
               fileName: item.fileName,
               stagedName: item.stagedName,
             );
+        _cancelledIds.remove(item.transferId);
         if (ref.mounted) {
           _upsert(done);
           if (showBanner) {
@@ -550,6 +632,7 @@ class TaildropTransfers extends _$TaildropTransfers {
           }
         }
       } catch (error) {
+        _cancelledIds.remove(item.transferId);
         await item.stagedFile.safeDelete();
         if (!ref.mounted) {
           continue;
@@ -578,9 +661,11 @@ class TaildropTransfers extends _$TaildropTransfers {
         }
       }
     }
+    return transferIds;
   }
 
   Future<void> cancelTransfer(String transferId) async {
+    _cancelledIds.add(transferId);
     try {
       await ref.read(coreHandlerProvider).cancelTaildropTransfer(transferId);
     } catch (error) {

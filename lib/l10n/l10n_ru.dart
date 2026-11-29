@@ -4663,4 +4663,34 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get portForwardNetworkTcpUdp => 'TCP + UDP';
+
+  @override
+  String get taildropShareTitle => 'Отправить через Taildrop';
+
+  @override
+  String taildropShareFilesSummary(int count, String size) {
+    return '$count файлов · $size';
+  }
+
+  @override
+  String taildropShareMoreFiles(int count) {
+    return 'И ещё $count';
+  }
+
+  @override
+  String taildropShareSkippedFiles(int count) {
+    return 'Пропущено нечитаемых элементов: $count.';
+  }
+
+  @override
+  String get taildropShareReadFailed =>
+      'Не удалось прочитать переданные файлы.';
+
+  @override
+  String get taildropShareTailscaleDisabled =>
+      'Включите Tailscale, чтобы отправлять файлы на ваши устройства.';
+
+  @override
+  String get taildropShareSafeMode =>
+      'Отправка через Taildrop отключена в безопасном режиме.';
 }

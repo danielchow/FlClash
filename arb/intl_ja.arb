@@ -1346,5 +1346,12 @@
   "portForwardConflict": "待ち受けアドレスがルール「{rule}」と競合しています。",
   "portForwardNetworkTcp": "TCP",
   "portForwardNetworkUdp": "UDP",
-  "portForwardNetworkTcpUdp": "TCP + UDP"
+  "portForwardNetworkTcpUdp": "TCP + UDP",
+  "taildropShareTitle": "Taildrop で送信",
+  "taildropShareFilesSummary": "{count} 個のファイル · {size}",
+  "taildropShareMoreFiles": "ほか {count} 件",
+  "taildropShareSkippedFiles": "読み込めない {count} 件の項目をスキップしました。",
+  "taildropShareReadFailed": "共有されたファイルを読み込めませんでした。",
+  "taildropShareTailscaleDisabled": "共有ファイルをデバイスに送信するには Tailscale を有効にしてください。",
+  "taildropShareSafeMode": "セーフモードでは Taildrop 送信が無効です。"
 }

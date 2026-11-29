@@ -8195,6 +8195,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'TCP + UDP'**
   String get portForwardNetworkTcpUdp;
+
+  /// No description provided for @taildropShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send via Taildrop'**
+  String get taildropShareTitle;
+
+  /// No description provided for @taildropShareFilesSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} files · {size}'**
+  String taildropShareFilesSummary(int count, String size);
+
+  /// No description provided for @taildropShareMoreFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'+ {count} more'**
+  String taildropShareMoreFiles(int count);
+
+  /// No description provided for @taildropShareSkippedFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} unreadable item(s) skipped.'**
+  String taildropShareSkippedFiles(int count);
+
+  /// No description provided for @taildropShareReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to read the shared file(s).'**
+  String get taildropShareReadFailed;
+
+  /// No description provided for @taildropShareTailscaleDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Tailscale to send shared files to your devices.'**
+  String get taildropShareTailscaleDisabled;
+
+  /// No description provided for @taildropShareSafeMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Taildrop sharing is disabled in safe mode.'**
+  String get taildropShareSafeMode;
 }
 
 class _AppLocalizationsDelegate
