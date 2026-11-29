@@ -1,6 +1,7 @@
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/common/mitm_network.dart';
 import 'package:fl_clash/models/models.dart';
+import 'package:fl_clash/providers/app.dart';
 import 'package:fl_clash/providers/config.dart';
 import 'package:fl_clash/providers/mitm.dart';
 import 'package:fl_clash/providers/state.dart';
@@ -9,6 +10,8 @@ import 'package:riverpod/riverpod.dart';
 import 'package:yaml/yaml.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('setupPatchProvider reacts to tailscaleSettingProvider changes', () {
     final container = ProviderContainer();
     addTearDown(container.dispose);
@@ -121,6 +124,85 @@ void main() {
           wholeWhenEmpty: false,
         ),
         ['fd7a:115c:a1e0::/48'],
+      );
+    },
+  );
+
+  test(
+    'setupPatchProvider ignores live-patched exitNode changes but reacts to controlUrl',
+    () {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+
+      container
+          .read(tailscaleSettingProvider.notifier)
+          .update((state) => state.copyWith(enable: true));
+      final baseline = container.read(setupPatchProvider);
+
+      container
+          .read(tailscaleSettingProvider.notifier)
+          .update(
+            (state) => state.copyWith(
+              exitNode: '100.64.0.5',
+              exitNodeAllowLanAccess: false,
+            ),
+          );
+      expect(container.read(setupPatchProvider), baseline);
+
+      container
+          .read(tailscaleSettingProvider.notifier)
+          .update(
+            (state) => state.copyWith(controlUrl: 'https://headscale.example'),
+          );
+      expect(
+        container.read(setupPatchProvider).tailscaleProps.controlUrl,
+        'https://headscale.example',
+      );
+    },
+  );
+
+  test(
+    'sharedStateProvider carries portForwards and omits them in safeMode',
+    () {
+      const rule = PortForward(
+        id: 'pf-1',
+        listenPort: 8080,
+        targetHost: '100.64.0.2',
+        targetPort: 80,
+      );
+
+      final sharedOverrides = [
+        mitmModuleNetworkProvider.overrideWithValue(
+          const AsyncValue.data(MitmNetwork()),
+        ),
+        vpnOptionsProvider.overrideWithValue(const AsyncValue.loading()),
+        currentProfileProvider.overrideWithValue(null),
+      ];
+
+      final normalContainer = ProviderContainer(
+        overrides: [
+          ...sharedOverrides,
+          safeModeProvider.overrideWithValue(false),
+        ],
+      );
+      addTearDown(normalContainer.dispose);
+      normalContainer.read(portForwardsProvider.notifier).add(rule);
+      expect(
+        normalContainer.read(sharedStateProvider).setupParams?.portForwards,
+        [rule],
+      );
+
+      final safeContainer = ProviderContainer(
+        overrides: [
+          ...sharedOverrides,
+          safeModeProvider.overrideWithValue(true),
+        ],
+      );
+      addTearDown(safeContainer.dispose);
+      safeContainer.read(portForwardsProvider.notifier).add(rule);
+      expect(
+        safeContainer.read(sharedStateProvider).setupParams?.portForwards,
+        isEmpty,
       );
     },
   );

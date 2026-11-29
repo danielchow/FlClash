@@ -16,6 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'config/advanced.dart';
 import 'developer.dart';
 import 'disclaimer.dart';
+import 'port_forward/port_forward.dart';
 import 'tailscale.dart';
 import 'theme.dart';
 
@@ -70,6 +71,7 @@ class _ToolViewState extends ConsumerState<ToolsView> {
         if (system.isDesktop) const _HotkeyItem(),
         if (system.isAndroid) const _AccessItem(),
         const _TailscaleItem(),
+        const _PortForwardItem(),
         const _BackupItem(),
         const _AdvancedConfigItem(),
         const _GeneralItem(),
@@ -210,6 +212,31 @@ class _TailscaleItem extends StatelessWidget {
       title: Text(context.appLocalizations.tailscale),
       subtitle: Text(context.appLocalizations.tailscaleDesc),
       widget: const TailscaleView(),
+    );
+  }
+}
+
+class _PortForwardItem extends ConsumerWidget {
+  const _PortForwardItem();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.appLocalizations;
+    final total = ref.watch(portForwardsProvider.select((list) => list.length));
+    final listening = ref.watch(
+      portForwardStatusControllerProvider.select(
+        (state) => state.listeningCount,
+      ),
+    );
+    return ListItem.open(
+      leading: const GlyphIcon(AppGlyphs.exchanges),
+      title: Text(l10n.portForwarding),
+      subtitle: Text(
+        total == 0
+            ? l10n.portForwardingDesc
+            : l10n.portForwardingSummary(listening, total),
+      ),
+      widget: const PortForwardView(),
     );
   }
 }

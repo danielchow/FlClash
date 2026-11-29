@@ -22,6 +22,7 @@ func init() {
 	}
 	statistic.DefaultRequestNotify = func(c statistic.Tracker) {
 		notifyProbeRoute(c)
+		observePortForwardTracker(c)
 		if hasEventListener() {
 			sendMessage(RequestMessage, newRequestInfo(c))
 			watchRequestTraffic(c)
@@ -42,6 +43,7 @@ func init() {
 	executor.DefaultProviderLoadedHook = func(providerName string) {
 		scheduleReclaimOwnership()
 		scheduleLoadMemoryRelease()
+		safeGo("reconcileTunnels", reconcileManagedTunnelsIfRunning)
 		sendMessage(LoadedMessage, providerName)
 	}
 	updater.GeoUpdateHook = onGeoUpdate

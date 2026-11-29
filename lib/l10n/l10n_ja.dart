@@ -4133,4 +4133,323 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get tailscaleTaildropSettingsFailed =>
       'ストレージ設定を開けませんでした。Android の設定から FlClash にすべてのファイルへのアクセスを許可してください。';
+
+  @override
+  String get coreDisconnected => 'コアが切断されました';
+
+  @override
+  String get refresh => '更新';
+
+  @override
+  String get duplicate => '複製';
+
+  @override
+  String get online => 'オンライン';
+
+  @override
+  String get offline => 'オフライン';
+
+  @override
+  String get stopped => '停止中';
+
+  @override
+  String get starting => '起動中';
+
+  @override
+  String get tailscaleControlUrl => 'コントロールサーバー URL';
+
+  @override
+  String get tailscaleControlUrlDesc =>
+      '任意のカスタムサーバー URL（Headscale など）。内蔵 MagicDNS 自動ルーティングは +.ts.net を対象とします。';
+
+  @override
+  String get tailscaleControlUrlInvalid =>
+      'http:// または https:// URL を入力するか、空のままにして既定の Tailscale サーバーを使用してください。';
+
+  @override
+  String get tailscaleExitNode => '出口ノード';
+
+  @override
+  String get tailscaleExitNodeAuto => '自動（最適なノード）';
+
+  @override
+  String get tailscaleExitNodeAllowLan => 'LAN アクセスを許可';
+
+  @override
+  String get tailscaleExitNodeAllowLanDesc => '出口ノード使用中もローカルネットワーク機器へ接続可能にする';
+
+  @override
+  String get tailscaleSignIn => 'ブラウザでサインイン';
+
+  @override
+  String get tailscaleNeedsLogin => 'サインインが必要';
+
+  @override
+  String get tailscaleNeedsMachineAuth => '承認待ち';
+
+  @override
+  String get tailscaleNotConfigured => '未構成';
+
+  @override
+  String get tailscalePeers => 'ピア';
+
+  @override
+  String tailscalePeersSummary(int online, int total) {
+    return '$online / $total オンライン';
+  }
+
+  @override
+  String get tailscaleNoPeers => 'この tailnet にピアが見つかりません';
+
+  @override
+  String get tailscaleThisDevice => 'このデバイス';
+
+  @override
+  String get tailscaleTailnet => 'Tailnet';
+
+  @override
+  String get tailscaleMagicDns => 'MagicDNS';
+
+  @override
+  String get tailscaleHealth => 'ヘルス警告';
+
+  @override
+  String get tailscalePing => 'Ping';
+
+  @override
+  String get tailscalePingAll => 'オンラインピアをすべて Ping';
+
+  @override
+  String get tailscalePingType => 'Ping モード';
+
+  @override
+  String tailscalePingDirect(String endpoint) {
+    return '直接 ($endpoint)';
+  }
+
+  @override
+  String tailscalePingRelay(String region) {
+    return 'リレー (DERP $region)';
+  }
+
+  @override
+  String tailscaleRelay(String region) {
+    return 'DERP $region';
+  }
+
+  @override
+  String get tailscaleConnection => '接続';
+
+  @override
+  String get tailscaleTraffic => 'トラフィック';
+
+  @override
+  String get tailscaleLastHandshake => '最終ハンドシェイク';
+
+  @override
+  String get tailscaleLastSeen => '最終確認';
+
+  @override
+  String get tailscaleAdvertisedRoutes => 'サブネットルート';
+
+  @override
+  String get tailscaleAddRoute => 'ルートを追加';
+
+  @override
+  String tailscaleRouteAdded(String route) {
+    return 'ルート $route を追加しました';
+  }
+
+  @override
+  String get tailscaleCopyIp => 'Tailscale IP をコピー';
+
+  @override
+  String get tailscaleCopyMagicDns => 'MagicDNS をコピー';
+
+  @override
+  String get tailscaleForwardPortToPeer => 'このピアへポート転送';
+
+  @override
+  String get tailscaleUseAsExitNode => '出口ノードとして使用';
+
+  @override
+  String get tailscaleClearExitNode => '出口ノードを解除';
+
+  @override
+  String get tailscaleLoginUrlUnavailable =>
+      'サインインリンクの準備ができていません。しばらくしてから再試行してください。';
+
+  @override
+  String get taildropEnable => '受信ファイルを自動保存';
+
+  @override
+  String get taildropEnableDesc =>
+      '受信した Taildrop ファイルを下のフォルダへ自動保存します。無効にすると再有効化まで自動保存を一時停止します。';
+
+  @override
+  String get taildropSendFile => 'ファイルを送信';
+
+  @override
+  String get taildropSendToPeer => 'Taildrop でファイルを送信';
+
+  @override
+  String get taildropSelectPeer => '送信先ピアを選択';
+
+  @override
+  String get taildropNoTargets => 'Taildrop を受信できるオンラインピアがありません';
+
+  @override
+  String get taildropTransfers => '最近の転送';
+
+  @override
+  String get taildropNoTransfers => 'Taildrop の転送履歴はまだありません';
+
+  @override
+  String get taildropSending => '送信中';
+
+  @override
+  String get taildropSent => '送信済み';
+
+  @override
+  String get taildropReceived => '受信済み';
+
+  @override
+  String get taildropCancelled => 'キャンセル済み';
+
+  @override
+  String get taildropFailed => '失敗';
+
+  @override
+  String taildropReceivedFile(String fileName, String size) {
+    return 'Taildrop で $fileName ($size) を受信しました';
+  }
+
+  @override
+  String taildropReceiveFailed(String fileName, String error) {
+    return '$fileName の受信に失敗しました: $error';
+  }
+
+  @override
+  String get taildropOpenFolder => 'フォルダを開く';
+
+  @override
+  String get taildropCopyPath => 'パスをコピー';
+
+  @override
+  String get portForwarding => 'ポート転送';
+
+  @override
+  String get portForwardingDesc =>
+      'ローカルの TCP/UDP ポートをルール、Tailscale、またはプロキシ経由で転送';
+
+  @override
+  String portForwardingSummary(int listening, int total) {
+    return '$listening 稼働中 · $total 件のルール';
+  }
+
+  @override
+  String get portForwardAdd => 'ポート転送を追加';
+
+  @override
+  String get portForwardEdit => 'ポート転送を編集';
+
+  @override
+  String get portForwardEmpty => 'ポート転送は構成されていません';
+
+  @override
+  String get portForwardSafeModeNotice => 'セーフモードではポート転送が一時停止されます。';
+
+  @override
+  String get portForwardStoppedNotice => '有効なポート転送を開始するには FlClash を起動してください。';
+
+  @override
+  String get portForwardListening => '待ち受け中';
+
+  @override
+  String get portForwardListenHost => '待ち受けアドレス';
+
+  @override
+  String get portForwardListenHostLocal => 'ループバックのみ (127.0.0.1)';
+
+  @override
+  String get portForwardListenHostLan => 'すべてのインターフェース (0.0.0.0)';
+
+  @override
+  String get portForwardListenHostLoopbackV6 => 'IPv6 ループバック (::1)';
+
+  @override
+  String get portForwardListenHostCustom => 'カスタム IP';
+
+  @override
+  String get portForwardListenHostWarning =>
+      'ループバック以外にバインドすると、転送ポートが同じネットワーク上の他の機器からアクセス可能になります。';
+
+  @override
+  String get portForwardListenPort => '待ち受けポート';
+
+  @override
+  String get portForwardTargetHost => '転送先ホスト';
+
+  @override
+  String get portForwardTargetPort => '転送先ポート';
+
+  @override
+  String get portForwardOutbound => 'アウトバウンド';
+
+  @override
+  String get portForwardFollowRules => 'ルールに従う';
+
+  @override
+  String get portForwardPickTailscalePeer => 'Tailscale ピアを選択';
+
+  @override
+  String get portForwardCopyLocal => 'ローカルアドレスをコピー';
+
+  @override
+  String get portForwardTestTarget => 'TCP 到達テスト';
+
+  @override
+  String get portForwardTestUdpUnsupported => 'UDP 専用転送では TCP 到達テストを使用できません。';
+
+  @override
+  String portForwardTestSuccess(String latency, String proxy) {
+    return '$proxy 経由で $latency ms 応答';
+  }
+
+  @override
+  String portForwardTestFailed(String error) {
+    return '接続できません: $error';
+  }
+
+  @override
+  String get portForwardProfileTunnels => 'プロファイルのトンネル';
+
+  @override
+  String portForwardActiveConns(int count) {
+    return '$count 接続中';
+  }
+
+  @override
+  String get portForwardInvalidListenHost =>
+      '有効な IPv4 または IPv6 待ち受けアドレスを入力してください。';
+
+  @override
+  String get portForwardInvalidPort => '1 から 65535 のポート番号を入力してください。';
+
+  @override
+  String get portForwardInvalidTargetHost => '有効な転送先ホスト名または IP アドレスを入力してください。';
+
+  @override
+  String portForwardConflict(String rule) {
+    return '待ち受けアドレスがルール「$rule」と競合しています。';
+  }
+
+  @override
+  String get portForwardNetworkTcp => 'TCP';
+
+  @override
+  String get portForwardNetworkUdp => 'UDP';
+
+  @override
+  String get portForwardNetworkTcpUdp => 'TCP + UDP';
 }

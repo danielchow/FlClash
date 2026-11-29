@@ -187,6 +187,18 @@ class AppPath {
     final directory = await _tempDir.value;
     return directory.path;
   }
+
+  Future<String> get taildropOutboxDirPath async {
+    return join(await homeDirPath, 'taildrop-outbox');
+  }
+
+  Future<String> get taildropStagingDirPath async {
+    return join(await homeDirPath, 'taildrop');
+  }
+
+  Future<String> get desktopDefaultTaildropDirPath async {
+    return join(await downloadDirPath, 'FlClash-Taildrop');
+  }
 }
 
 final appPath = AppPath();

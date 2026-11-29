@@ -244,3 +244,44 @@ func TestScheduleReclaimOwnershipOnlyUsesTheHomeDirInitPassed(t *testing.T) {
 		t.Error("init must record the home directory the app handed the core")
 	}
 }
+
+func TestIsWithinHomeDirRejectsEscapeAndSymlinks(t *testing.T) {
+	homeDir := t.TempDir()
+	outside := t.TempDir()
+
+	sub := filepath.Join(homeDir, "taildrop")
+	if err := os.MkdirAll(sub, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	file := filepath.Join(sub, "hello.txt")
+	if err := os.WriteFile(file, []byte("ok"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	if !isWithinHomeDir(homeDir, homeDir) {
+		t.Error("homeDir itself must be within homeDir")
+	}
+	if !isWithinHomeDir(homeDir, sub) {
+		t.Error("direct subdirectory must be within homeDir")
+	}
+	if !isWithinHomeDir(homeDir, file) {
+		t.Error("nested file must be within homeDir")
+	}
+	if isWithinHomeDir("", file) || isWithinHomeDir(homeDir, "") {
+		t.Error("empty paths must be rejected")
+	}
+	if isWithinHomeDir(homeDir, outside) {
+		t.Error("unrelated path must be rejected")
+	}
+	if isWithinHomeDir(homeDir, homeDir+"-sibling") {
+		t.Error("prefix-colliding sibling must be rejected")
+	}
+
+	escapeLink := filepath.Join(homeDir, "escape")
+	if err := os.Symlink(outside, escapeLink); err != nil {
+		t.Fatal(err)
+	}
+	if isWithinHomeDir(homeDir, filepath.Join(escapeLink, "victim.txt")) {
+		t.Error("path traversing a symlink out of homeDir must be rejected")
+	}
+}

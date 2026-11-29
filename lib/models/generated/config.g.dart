@@ -466,6 +466,9 @@ _Config _$ConfigFromJson(Map<String, dynamic> json) => _Config(
       : TailscaleProps.safeFromJson(
           json['tailscaleProps'] as Map<String, Object?>?,
         ),
+  portForwards: json['portForwards'] == null
+      ? const []
+      : portForwardsSafeFromJson(json['portForwards']),
 );
 
 Map<String, dynamic> _$ConfigToJson(_Config instance) => <String, dynamic>{
@@ -481,4 +484,5 @@ Map<String, dynamic> _$ConfigToJson(_Config instance) => <String, dynamic>{
   'patchClashConfig': instance.patchClashConfig,
   'excludeSSIDs': instance.excludeSSIDs,
   'tailscaleProps': instance.tailscaleProps,
+  'portForwards': instance.portForwards,
 };

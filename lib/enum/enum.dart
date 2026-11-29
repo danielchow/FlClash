@@ -209,7 +209,27 @@ enum CoreEventType {
   geoUpdate,
   routeChanged,
   dialerLoop,
+  taildrop,
 }
+
+enum TailscalePingType { disco, tsmp, icmp, peerapi }
+
+enum TaildropTransferDirection { send, receive }
+
+enum TaildropTransferStatus { sending, done, failed, cancelled }
+
+enum PortForwardNetwork {
+  tcp('tcp'),
+  udp('udp'),
+  @JsonValue('tcp+udp')
+  tcpUdp('tcp+udp');
+
+  final String value;
+
+  const PortForwardNetwork(this.value);
+}
+
+enum PortForwardState { listening, stopped, disabled, error }
 
 enum FindProcessMode { always, strict }
 

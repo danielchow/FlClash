@@ -223,6 +223,7 @@ abstract class MakeRealProfileState with _$MakeRealProfileState {
     @Default([]) List<MitmModuleSource> mitmModules,
     @Default(defaultTailscaleProps) TailscaleProps tailscaleProps,
     @Default(true) bool enableTaildrop,
+    String? taildropDirOverride,
   }) = _MakeRealProfileState;
 }
 

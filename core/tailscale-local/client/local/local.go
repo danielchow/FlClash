@@ -871,6 +871,7 @@ func (lc *Client) PushFile(ctx context.Context, target tailcfg.StableNodeID, siz
 	if err != nil {
 		return err
 	}
+	defer res.Body.Close()
 	if res.StatusCode == 200 {
 		io.Copy(io.Discard, res.Body)
 		return nil

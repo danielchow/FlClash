@@ -9,8 +9,10 @@ import 'package:fl_clash/providers/app.dart';
 import 'package:fl_clash/providers/config.dart';
 import 'package:fl_clash/providers/core.dart';
 import 'package:fl_clash/providers/database.dart';
+import 'package:fl_clash/providers/port_forward.dart';
 import 'package:fl_clash/providers/route_state.dart';
 import 'package:fl_clash/providers/state.dart';
+import 'package:fl_clash/providers/tailscale.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:prism_ui/banner.dart';
@@ -89,13 +91,50 @@ class _CoreContainerState extends ConsumerState<CoreManager>
         _syncLogStream();
       }
     });
+    ref.listenManual(portForwardsProvider, (prev, next) {
+      if (prev != next) {
+        unawaited(
+          ref.read(portForwardStatusControllerProvider.notifier).sync(),
+        );
+      }
+    });
+    ref.listenManual(runTimeProvider.select((state) => state != null), (
+      prev,
+      next,
+    ) {
+      if (prev != next) {
+        unawaited(
+          ref.read(portForwardStatusControllerProvider.notifier).refresh(),
+        );
+      }
+    });
+    ref.listenManual(safeModeProvider, (prev, next) {
+      if (prev != next) {
+        unawaited(
+          ref.read(portForwardStatusControllerProvider.notifier).sync(),
+        );
+      }
+    });
     // Every Core process starts without a log stream.
     ref.listenManual(coreStatusProvider, (prev, next) {
       if (next == CoreStatus.connected && prev != CoreStatus.connected) {
         _syncLogStream();
+        unawaited(
+          ref.read(portForwardStatusControllerProvider.notifier).sync(),
+        );
+        if (system.isDesktop &&
+            !ref.read(safeModeProvider) &&
+            ref.read(tailscaleSettingProvider).enable) {
+          unawaited(
+            ref
+                .read(taildropTransfersProvider.notifier)
+                .drainDesktopInbox(notifyNew: false),
+          );
+        }
       }
       if (prev == CoreStatus.connected && next != CoreStatus.connected) {
         ref.read(requestsProvider.notifier).closeAll();
+        ref.read(taildropTransfersProvider.notifier).failInFlightSends();
       }
     }, fireImmediately: true);
   }
@@ -223,5 +262,13 @@ class _CoreContainerState extends ConsumerState<CoreManager>
   void onRouteChanged(RouteSnapshot snapshot) {
     ref.read(routeTrackerProvider.notifier).applySnapshot(snapshot);
     super.onRouteChanged(snapshot);
+  }
+
+  @override
+  void onTaildrop(TaildropTransfer transfer) {
+    unawaited(
+      ref.read(taildropTransfersProvider.notifier).handleEvent(transfer),
+    );
+    super.onTaildrop(transfer);
   }
 }

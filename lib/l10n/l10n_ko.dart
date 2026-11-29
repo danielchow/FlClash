@@ -4211,4 +4211,323 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get tailscaleTaildropSettingsFailed =>
       '저장소 설정을 열 수 없습니다. Android 설정에서 FlClash에 모든 파일 액세스 권한을 허용해 주세요.';
+
+  @override
+  String get coreDisconnected => '코어 연결이 끊어졌습니다';
+
+  @override
+  String get refresh => '새로고침';
+
+  @override
+  String get duplicate => '복제';
+
+  @override
+  String get online => '온라인';
+
+  @override
+  String get offline => '오프라인';
+
+  @override
+  String get stopped => '중지됨';
+
+  @override
+  String get starting => '시작 중';
+
+  @override
+  String get tailscaleControlUrl => '컨트롤 서버 URL';
+
+  @override
+  String get tailscaleControlUrlDesc =>
+      '선택적 사용자 지정 컨트롤 URL(예: Headscale). 기본 MagicDNS 자동 라우팅은 +.ts.net에 적용됩니다.';
+
+  @override
+  String get tailscaleControlUrlInvalid =>
+      'http:// 또는 https:// URL을 입력하거나 비워 두어 기본 Tailscale 서버를 사용하세요.';
+
+  @override
+  String get tailscaleExitNode => '출구 노드';
+
+  @override
+  String get tailscaleExitNodeAuto => '자동(최적 노드)';
+
+  @override
+  String get tailscaleExitNodeAllowLan => 'LAN 액세스 허용';
+
+  @override
+  String get tailscaleExitNodeAllowLanDesc =>
+      '출구 노드를 사용하는 동안 로컬 네트워크 장치 접근을 유지합니다';
+
+  @override
+  String get tailscaleSignIn => '브라우저에서 로그인';
+
+  @override
+  String get tailscaleNeedsLogin => '로그인 필요';
+
+  @override
+  String get tailscaleNeedsMachineAuth => '승인 대기 중';
+
+  @override
+  String get tailscaleNotConfigured => '구성되지 않음';
+
+  @override
+  String get tailscalePeers => '피어';
+
+  @override
+  String tailscalePeersSummary(int online, int total) {
+    return '$total개 중 $online개 온라인';
+  }
+
+  @override
+  String get tailscaleNoPeers => '이 tailnet에 피어가 없습니다';
+
+  @override
+  String get tailscaleThisDevice => '이 기기';
+
+  @override
+  String get tailscaleTailnet => 'Tailnet';
+
+  @override
+  String get tailscaleMagicDns => 'MagicDNS';
+
+  @override
+  String get tailscaleHealth => '상태 경고';
+
+  @override
+  String get tailscalePing => 'Ping';
+
+  @override
+  String get tailscalePingAll => '온라인 피어 모두 Ping';
+
+  @override
+  String get tailscalePingType => 'Ping 모드';
+
+  @override
+  String tailscalePingDirect(String endpoint) {
+    return '직접 ($endpoint)';
+  }
+
+  @override
+  String tailscalePingRelay(String region) {
+    return '릴레이 (DERP $region)';
+  }
+
+  @override
+  String tailscaleRelay(String region) {
+    return 'DERP $region';
+  }
+
+  @override
+  String get tailscaleConnection => '연결';
+
+  @override
+  String get tailscaleTraffic => '트래픽';
+
+  @override
+  String get tailscaleLastHandshake => '마지막 핸드셰이크';
+
+  @override
+  String get tailscaleLastSeen => '마지막 접속';
+
+  @override
+  String get tailscaleAdvertisedRoutes => '서브넷 경로';
+
+  @override
+  String get tailscaleAddRoute => '경로 추가';
+
+  @override
+  String tailscaleRouteAdded(String route) {
+    return '경로 추가됨: $route';
+  }
+
+  @override
+  String get tailscaleCopyIp => 'Tailscale IP 복사';
+
+  @override
+  String get tailscaleCopyMagicDns => 'MagicDNS 복사';
+
+  @override
+  String get tailscaleForwardPortToPeer => '이 피어로 포트 포워딩';
+
+  @override
+  String get tailscaleUseAsExitNode => '출구 노드로 사용';
+
+  @override
+  String get tailscaleClearExitNode => '출구 노드 해제';
+
+  @override
+  String get tailscaleLoginUrlUnavailable =>
+      '로그인 링크가 아직 준비되지 않았습니다. 잠시 후 다시 시도하세요.';
+
+  @override
+  String get taildropEnable => '받은 파일 자동 내보내기';
+
+  @override
+  String get taildropEnableDesc =>
+      '받은 Taildrop 파일을 아래 폴더로 자동 저장합니다. 끄면 다시 켤 때까지 자동 내보내기가 일시 중지됩니다.';
+
+  @override
+  String get taildropSendFile => '파일 보내기';
+
+  @override
+  String get taildropSendToPeer => 'Taildrop으로 파일 보내기';
+
+  @override
+  String get taildropSelectPeer => '받는 피어 선택';
+
+  @override
+  String get taildropNoTargets => 'Taildrop 파일을 받을 수 있는 온라인 피어가 없습니다';
+
+  @override
+  String get taildropTransfers => '최근 전송';
+
+  @override
+  String get taildropNoTransfers => '아직 Taildrop 전송 기록이 없습니다';
+
+  @override
+  String get taildropSending => '전송 중';
+
+  @override
+  String get taildropSent => '전송됨';
+
+  @override
+  String get taildropReceived => '수신됨';
+
+  @override
+  String get taildropCancelled => '취소됨';
+
+  @override
+  String get taildropFailed => '실패';
+
+  @override
+  String taildropReceivedFile(String fileName, String size) {
+    return 'Taildrop으로 $fileName ($size) 받음';
+  }
+
+  @override
+  String taildropReceiveFailed(String fileName, String error) {
+    return '$fileName 수신 실패: $error';
+  }
+
+  @override
+  String get taildropOpenFolder => '폴더 열기';
+
+  @override
+  String get taildropCopyPath => '경로 복사';
+
+  @override
+  String get portForwarding => '포트 포워딩';
+
+  @override
+  String get portForwardingDesc => '로컬 TCP/UDP 포트를 규칙, Tailscale 또는 프록시로 전달';
+
+  @override
+  String portForwardingSummary(int listening, int total) {
+    return '$listening개 활성 · $total개 규칙';
+  }
+
+  @override
+  String get portForwardAdd => '포트 포워딩 추가';
+
+  @override
+  String get portForwardEdit => '포트 포워딩 편집';
+
+  @override
+  String get portForwardEmpty => '구성된 포트 포워딩이 없습니다';
+
+  @override
+  String get portForwardSafeModeNotice => '안전 모드에서는 포트 포워딩이 일시 중지됩니다.';
+
+  @override
+  String get portForwardStoppedNotice => '활성화된 포트 포워딩을 시작하려면 FlClash를 실행하세요.';
+
+  @override
+  String get portForwardListening => '수신 대기 중';
+
+  @override
+  String get portForwardListenHost => '수신 주소';
+
+  @override
+  String get portForwardListenHostLocal => '루프백만 (127.0.0.1)';
+
+  @override
+  String get portForwardListenHostLan => '모든 인터페이스 (0.0.0.0)';
+
+  @override
+  String get portForwardListenHostLoopbackV6 => 'IPv6 루프백 (::1)';
+
+  @override
+  String get portForwardListenHostCustom => '사용자 지정 IP';
+
+  @override
+  String get portForwardListenHostWarning =>
+      '루프백 외 주소에 바인딩하면 이 포트가 같은 네트워크의 다른 장치에 노출됩니다.';
+
+  @override
+  String get portForwardListenPort => '수신 포트';
+
+  @override
+  String get portForwardTargetHost => '대상 호스트';
+
+  @override
+  String get portForwardTargetPort => '대상 포트';
+
+  @override
+  String get portForwardOutbound => '아웃바운드';
+
+  @override
+  String get portForwardFollowRules => '규칙 따르기';
+
+  @override
+  String get portForwardPickTailscalePeer => 'Tailscale 피어 선택';
+
+  @override
+  String get portForwardCopyLocal => '로컬 주소 복사';
+
+  @override
+  String get portForwardTestTarget => 'TCP 대상 테스트';
+
+  @override
+  String get portForwardTestUdpUnsupported =>
+      'UDP 전용 포워딩에서는 TCP 연결 테스트를 지원하지 않습니다.';
+
+  @override
+  String portForwardTestSuccess(String latency, String proxy) {
+    return '$proxy 경유 $latency ms로 연결 가능';
+  }
+
+  @override
+  String portForwardTestFailed(String error) {
+    return '대상에 연결할 수 없음: $error';
+  }
+
+  @override
+  String get portForwardProfileTunnels => '프로필 터널';
+
+  @override
+  String portForwardActiveConns(int count) {
+    return '$count개 활성';
+  }
+
+  @override
+  String get portForwardInvalidListenHost => '유효한 IPv4 또는 IPv6 수신 주소를 입력하세요.';
+
+  @override
+  String get portForwardInvalidPort => '1에서 65535 사이의 포트를 입력하세요.';
+
+  @override
+  String get portForwardInvalidTargetHost => '유효한 대상 호스트 이름 또는 IP 주소를 입력하세요.';
+
+  @override
+  String portForwardConflict(String rule) {
+    return '수신 주소가 \"$rule\" 규칙과 충돌합니다.';
+  }
+
+  @override
+  String get portForwardNetworkTcp => 'TCP';
+
+  @override
+  String get portForwardNetworkUdp => 'UDP';
+
+  @override
+  String get portForwardNetworkTcpUdp => 'TCP + UDP';
 }

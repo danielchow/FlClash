@@ -288,6 +288,7 @@ func QuickSetup(initParamsString, setupParamsString string, answer func(string))
 			answer(err.Error())
 			return
 		}
+		setupParams.seq = methodCallSeq.Add(1)
 		setRunning(true)
 		if err := handleSetupConfig(setupParams); err != nil {
 			answer(err.Error())

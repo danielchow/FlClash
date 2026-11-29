@@ -451,6 +451,7 @@ Future<RealProfile> _makeRealProfileTask(MakeRealProfileState data) async {
     Map<String, dynamic>.from(rawConfig),
     data.tailscaleProps,
     enableTaildrop: data.enableTaildrop,
+    dropDirOverride: data.taildropDirOverride,
   );
   final yaml = await _encodeYaml(finalConfig);
   return (yaml: yaml, md5: yaml.toMd5(), counts: configCountsOf(finalConfig));

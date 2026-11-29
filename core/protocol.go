@@ -73,6 +73,17 @@ const (
 	probeOutboundIPMethod CoreMethod = "probe.outboundIp"
 	probeServicesMethod   CoreMethod = "probe.services"
 
+	tailscaleStatusMethod         CoreMethod = "tailscale.status"
+	tailscaleStartLoginMethod     CoreMethod = "tailscale.startLogin"
+	tailscalePingMethod           CoreMethod = "tailscale.ping"
+	tailscaleSendFileMethod       CoreMethod = "tailscale.sendFile"
+	tailscaleCancelTransferMethod CoreMethod = "tailscale.cancelTransfer"
+	tailscaleSetExitNodeMethod    CoreMethod = "tailscale.setExitNode"
+
+	tunnelSyncMethod   CoreMethod = "tunnel.sync"
+	tunnelStatusMethod CoreMethod = "tunnel.status"
+	tunnelTestMethod   CoreMethod = "tunnel.test"
+
 	mitmCertificateMethod         CoreMethod = "mitm.certificate"
 	mitmGenerateCertificateMethod CoreMethod = "mitm.generateCertificate"
 	mitmValidateMethod            CoreMethod = "mitm.validate"
@@ -100,6 +111,7 @@ const (
 	RouteChangedMessage   MessageType = "routeChanged"
 	DialerLoopMessage     MessageType = "dialerLoop"
 	RequestTrafficMessage MessageType = "requestTraffic"
+	TaildropMessage       MessageType = "taildrop"
 )
 
 type Message struct {
@@ -118,9 +130,11 @@ type DecryptConfigParams struct {
 }
 
 type SetupParams struct {
-	Base        *SetupBase        `json:"base,omitempty"`
-	SelectedMap map[string]string `json:"selected-map"`
-	Options     CoreOptions       `json:"options"`
+	Base         *SetupBase         `json:"base,omitempty"`
+	SelectedMap  map[string]string  `json:"selected-map"`
+	Options      CoreOptions        `json:"options"`
+	PortForwards *[]PortForwardRule `json:"port-forwards,omitempty"`
+	seq          uint64
 }
 
 type CoreOptions struct {
@@ -310,4 +324,159 @@ type GeoUpdateStatus struct {
 	Updating bool   `json:"updating"`
 	Skipped  bool   `json:"skipped,omitempty"`
 	Error    string `json:"error,omitempty"`
+}
+
+type TailscalePeer struct {
+	ID                  string     `json:"id"`
+	HostName            string     `json:"host-name"`
+	DNSName             string     `json:"dns-name"`
+	OS                  string     `json:"os"`
+	TailscaleIPs        []string   `json:"tailscale-ips"`
+	Online              bool       `json:"online"`
+	Active              bool       `json:"active"`
+	CurAddr             string     `json:"cur-addr"`
+	Relay               string     `json:"relay"`
+	PeerRelay           string     `json:"peer-relay"`
+	RxBytes             int64      `json:"rx-bytes"`
+	TxBytes             int64      `json:"tx-bytes"`
+	LastSeen            *time.Time `json:"last-seen,omitempty"`
+	LastHandshake       *time.Time `json:"last-handshake,omitempty"`
+	ExitNode            bool       `json:"exit-node"`
+	ExitNodeOption      bool       `json:"exit-node-option"`
+	PrimaryRoutes       []string   `json:"primary-routes"`
+	Tags                []string   `json:"tags"`
+	CanReceiveFiles     bool       `json:"can-receive-files"`
+	NoFileSharingReason string     `json:"no-file-sharing-reason"`
+	Expired             bool       `json:"expired"`
+	KeyExpiry           *time.Time `json:"key-expiry,omitempty"`
+}
+
+type TaildropTransfer struct {
+	TransferID string    `json:"transfer-id"`
+	Direction  string    `json:"direction"`
+	Status     string    `json:"status"`
+	FileName   string    `json:"file-name"`
+	Path       string    `json:"path"`
+	PeerID     string    `json:"peer-id"`
+	PeerName   string    `json:"peer-name"`
+	SentBytes  int64     `json:"sent-bytes"`
+	TotalBytes int64     `json:"total-bytes"`
+	Time       time.Time `json:"time"`
+	Error      string    `json:"error"`
+}
+
+type TailscaleStatus struct {
+	Configured      bool               `json:"configured"`
+	ProxyName       string             `json:"proxy-name"`
+	BackendState    string             `json:"backend-state"`
+	AuthURL         string             `json:"auth-url"`
+	TailnetName     string             `json:"tailnet-name"`
+	MagicDNSSuffix  string             `json:"magic-dns-suffix"`
+	MagicDNSEnabled bool               `json:"magic-dns-enabled"`
+	Health          []string           `json:"health"`
+	Self            *TailscalePeer     `json:"self,omitempty"`
+	Peers           []TailscalePeer    `json:"peers"`
+	ExitNodeID      string             `json:"exit-node-id"`
+	DropDir         string             `json:"drop-dir"`
+	TaildropEnabled bool               `json:"taildrop-enabled"`
+	RecentTransfers []TaildropTransfer `json:"recent-transfers"`
+}
+
+type TailscaleStartLoginParams struct {
+	Force bool `json:"force"`
+}
+
+type TailscaleLoginResult struct {
+	AuthURL string `json:"auth-url"`
+}
+
+type TailscalePingParams struct {
+	IP        string `json:"ip"`
+	Type      string `json:"type"`
+	TimeoutMs int    `json:"timeout-ms"`
+}
+
+type TailscalePingResult struct {
+	IP             string  `json:"ip"`
+	NodeIP         string  `json:"node-ip"`
+	NodeName       string  `json:"node-name"`
+	LatencyMs      float64 `json:"latency-ms"`
+	Direct         bool    `json:"direct"`
+	Endpoint       string  `json:"endpoint"`
+	DERPRegionID   int     `json:"derp-region-id"`
+	DERPRegionCode string  `json:"derp-region-code"`
+	PeerRelay      string  `json:"peer-relay"`
+	PeerAPIPort    uint16  `json:"peer-api-port"`
+	Err            string  `json:"err"`
+}
+
+type TailscaleSendFileParams struct {
+	TransferID string `json:"transfer-id"`
+	TargetID   string `json:"target-id"`
+	PeerName   string `json:"peer-name"`
+	FileName   string `json:"file-name"`
+	StagedName string `json:"staged-name"`
+}
+
+type TailscaleCancelTransferParams struct {
+	TransferID string `json:"transfer-id"`
+}
+
+type TailscaleSetExitNodeParams struct {
+	ExitNode       string `json:"exit-node"`
+	AllowLANAccess *bool  `json:"allow-lan-access,omitempty"`
+}
+
+type PortForwardRule struct {
+	ID         string `json:"id"`
+	Name       string `json:"name"`
+	Enable     bool   `json:"enable"`
+	Network    string `json:"network"`
+	ListenHost string `json:"listen-host"`
+	ListenPort int    `json:"listen-port"`
+	TargetHost string `json:"target-host"`
+	TargetPort int    `json:"target-port"`
+	Proxy      string `json:"proxy"`
+}
+
+type PortForwardSyncParams struct {
+	Rules []PortForwardRule `json:"rules"`
+}
+
+type PortForwardStatus struct {
+	ID                string `json:"id"`
+	State             string `json:"state"`
+	BoundAddress      string `json:"bound-address"`
+	Error             string `json:"error"`
+	ActiveConnections int    `json:"active-connections"`
+	TotalConnections  int64  `json:"total-connections"`
+	Upload            int64  `json:"upload"`
+	Download          int64  `json:"download"`
+}
+
+type ProfileTunnelInfo struct {
+	Network []string `json:"network"`
+	Address string   `json:"address"`
+	Target  string   `json:"target"`
+	Proxy   string   `json:"proxy"`
+}
+
+type PortForwardSnapshot struct {
+	Managed        []PortForwardStatus `json:"managed"`
+	ProfileTunnels []ProfileTunnelInfo `json:"profile-tunnels"`
+	Running        bool                `json:"running"`
+}
+
+type PortForwardTestParams struct {
+	TargetHost string `json:"target-host"`
+	TargetPort int    `json:"target-port"`
+	Proxy      string `json:"proxy"`
+	TimeoutMs  int    `json:"timeout-ms"`
+}
+
+type PortForwardTestResult struct {
+	OK            bool    `json:"ok"`
+	LatencyMs     float64 `json:"latency-ms"`
+	ResolvedProxy string  `json:"resolved-proxy"`
+	Error         string  `json:"error"`
 }

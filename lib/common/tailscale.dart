@@ -1,29 +1,78 @@
 import 'dart:io';
 
 import 'package:fl_clash/common/cidr.dart';
+import 'package:fl_clash/common/function.dart';
 import 'package:fl_clash/models/models.dart';
+import 'package:path/path.dart' as p;
 
 const kTailscaleName = 'FLCLASH-TAILSCALE';
 
 const kTailscaleDropDir = defaultTailscaleDropDir;
 
+const kDesktopTaildropStagingDir = './taildrop';
+
+const kDefaultTailscaleControlUrl = 'https://controlplane.tailscale.com';
+
 const _tailscaleBuiltinCidrs = ['100.64.0.0/10', 'fd7a:115c:a1e0::/48'];
 
-bool isTailscaleDropDirValid(String value) {
+final _windowsAbsPath = RegExp(r'^[A-Za-z]:[\\/]');
+
+bool isTailscaleDropDirValid(String value, {bool? isWindows}) {
   final path = value.trim();
-  return path.isEmpty ||
-      (path.startsWith('/') && !RegExp(r'[\x00-\x1f\x7f]').hasMatch(path));
+  if (path.isEmpty) {
+    return true;
+  }
+  if (RegExp(r'[\x00-\x1f\x7f]').hasMatch(path)) {
+    return false;
+  }
+  if (isWindows ?? Platform.isWindows) {
+    return _windowsAbsPath.hasMatch(path);
+  }
+  return path.startsWith('/');
 }
 
-String normalizeTailscaleDropDir(String value) {
+String normalizeTailscaleDropDir(String value, {bool? isWindows}) {
   final path = value.trim();
-  return path.isNotEmpty && isTailscaleDropDirValid(path)
+  return path.isNotEmpty && isTailscaleDropDirValid(path, isWindows: isWindows)
       ? path
       : defaultTailscaleDropDir;
 }
 
-String tailscaleDropDir(TailscaleProps props) =>
-    normalizeTailscaleDropDir(props.dropDir);
+String tailscaleDropDir(TailscaleProps props, {bool? isWindows}) =>
+    normalizeTailscaleDropDir(props.dropDir, isWindows: isWindows);
+
+String resolveDesktopTaildropDir(
+  String configured,
+  String defaultDesktopDir, {
+  bool? isWindows,
+}) {
+  final trimmed = configured.trim();
+  if (trimmed.isEmpty ||
+      trimmed == defaultTailscaleDropDir ||
+      !isTailscaleDropDirValid(trimmed, isWindows: isWindows)) {
+    return defaultDesktopDir;
+  }
+  return trimmed;
+}
+
+bool isTailscaleControlUrlValid(String value) {
+  final trimmed = value.trim();
+  if (trimmed.isEmpty) {
+    return true;
+  }
+  final uri = Uri.tryParse(trimmed);
+  return uri != null &&
+      (uri.scheme == 'http' || uri.scheme == 'https') &&
+      uri.host.isNotEmpty;
+}
+
+String normalizeTailscaleControlUrl(String value) {
+  final trimmed = value.trim();
+  if (trimmed.isEmpty || !isTailscaleControlUrlValid(trimmed)) {
+    return kDefaultTailscaleControlUrl;
+  }
+  return trimmed;
+}
 
 String? normalizeTailscaleRoute(String route) {
   final value = route.trim();
@@ -113,22 +162,27 @@ Map<String, dynamic> applyTailscale(
   Map<String, dynamic> config,
   TailscaleProps props, {
   bool enableTaildrop = true,
+  String? dropDirOverride,
 }) {
   if (!props.enable) return config;
   final proxies = <dynamic>[...?config['proxies'] as List?];
   proxies.removeWhere(
     (proxy) => proxy is Map && proxy['name'] == kTailscaleName,
   );
+  final exitNode = props.exitNode.trim();
+  final useTaildrop = enableTaildrop && props.taildropEnable;
   final node = <String, dynamic>{
     'name': kTailscaleName,
     'type': 'tailscale',
     'hostname': props.hostname,
-    'control-url': 'https://controlplane.tailscale.com',
+    'control-url': normalizeTailscaleControlUrl(props.controlUrl),
     'state-dir': './tailscale',
-    if (enableTaildrop) 'drop-dir': tailscaleDropDir(props),
+    if (useTaildrop) 'drop-dir': dropDirOverride ?? tailscaleDropDir(props),
     'ephemeral': props.ephemeral,
     'udp': true,
     'accept-routes': true,
+    if (exitNode.isNotEmpty) 'exit-node': exitNode,
+    'exit-node-allow-lan-access': props.exitNodeAllowLanAccess,
     if (props.authKey.isNotEmpty) 'auth-key': props.authKey,
   };
   proxies.add(node);
@@ -160,4 +214,99 @@ Map<String, dynamic> applyTailscale(
     ...?config['rules'] as List?,
   ];
   return config;
+}
+
+typedef DrainedTaildropFile = ({
+  String sourcePath,
+  String destinationPath,
+  String fileName,
+  int size,
+  DateTime modified,
+});
+
+/// Serializes moving exported Taildrop files from the Core-safe staging folder
+/// into the user's chosen desktop destination directory.
+class DesktopTaildropDrain {
+  final _scheduler = SerialTaskScheduler();
+
+  Future<List<DrainedTaildropFile>> drain({
+    required String stagingDir,
+    required String destinationDir,
+  }) {
+    return _scheduler.run(() async {
+      final src = Directory(stagingDir);
+      if (!await src.exists()) {
+        return const [];
+      }
+      if (p.equals(
+        p.normalize(p.absolute(stagingDir)),
+        p.normalize(p.absolute(destinationDir)),
+      )) {
+        return const [];
+      }
+      final dest = Directory(destinationDir);
+      await dest.create(recursive: true);
+      if (p.equals(
+        await src.resolveSymbolicLinks(),
+        await dest.resolveSymbolicLinks(),
+      )) {
+        return const [];
+      }
+
+      final moved = <DrainedTaildropFile>[];
+      await for (final entity in src.list(followLinks: false)) {
+        if (entity is! File) {
+          continue;
+        }
+        final name = p.basename(entity.path);
+        if (name.startsWith('.') || name.endsWith('.partial')) {
+          continue;
+        }
+        try {
+          final stat = await entity.stat();
+          if (stat.type != FileSystemEntityType.file) {
+            continue;
+          }
+          final targetPath = await _nonClobberingDestination(
+            destinationDir,
+            name,
+          );
+          await _moveFile(entity, targetPath);
+          moved.add((
+            sourcePath: entity.path,
+            destinationPath: targetPath,
+            fileName: p.basename(targetPath),
+            size: stat.size,
+            modified: stat.modified.toUtc(),
+          ));
+        } catch (_) {
+          continue;
+        }
+      }
+      return moved;
+    });
+  }
+
+  Future<String> _nonClobberingDestination(String dir, String name) async {
+    final ext = p.extension(name);
+    final stem = name.substring(0, name.length - ext.length);
+    for (var i = 0; ; i++) {
+      final candidate = i == 0
+          ? p.join(dir, name)
+          : p.join(dir, '$stem ($i)$ext');
+      final type = await FileSystemEntity.type(candidate, followLinks: false);
+      if (type == FileSystemEntityType.notFound) {
+        return candidate;
+      }
+    }
+  }
+
+  Future<void> _moveFile(File source, String destinationPath) async {
+    try {
+      await source.rename(destinationPath);
+    } on FileSystemException {
+      await source.copy(destinationPath);
+      await source.delete();
+    }
+  }
 }

@@ -4086,4 +4086,319 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get tailscaleTaildropSettingsFailed =>
       '无法打开存储设置。请在 Android 设置中授予 FlClash 所有文件访问权限。';
+
+  @override
+  String get coreDisconnected => '核心已断开连接';
+
+  @override
+  String get refresh => '刷新';
+
+  @override
+  String get duplicate => '复制规则';
+
+  @override
+  String get online => '在线';
+
+  @override
+  String get offline => '离线';
+
+  @override
+  String get stopped => '已停止';
+
+  @override
+  String get starting => '正在启动';
+
+  @override
+  String get tailscaleControlUrl => '控制服务器地址';
+
+  @override
+  String get tailscaleControlUrlDesc =>
+      '可选的自定义控制服务器地址（如 Headscale）。内置 MagicDNS 自动路由仅覆盖 +.ts.net。';
+
+  @override
+  String get tailscaleControlUrlInvalid =>
+      '请输入有效的 http:// 或 https:// 地址，留空则使用默认 Tailscale 服务器。';
+
+  @override
+  String get tailscaleExitNode => '出口节点';
+
+  @override
+  String get tailscaleExitNodeAuto => '自动选择（最佳节点）';
+
+  @override
+  String get tailscaleExitNodeAllowLan => '允许局域网访问';
+
+  @override
+  String get tailscaleExitNodeAllowLanDesc => '使用出口节点时保持本地局域网设备可访问';
+
+  @override
+  String get tailscaleSignIn => '在浏览器中登录';
+
+  @override
+  String get tailscaleNeedsLogin => '需要登录';
+
+  @override
+  String get tailscaleNeedsMachineAuth => '等待审批';
+
+  @override
+  String get tailscaleNotConfigured => '未配置';
+
+  @override
+  String get tailscalePeers => '节点列表';
+
+  @override
+  String tailscalePeersSummary(int online, int total) {
+    return '$online / $total 在线';
+  }
+
+  @override
+  String get tailscaleNoPeers => '当前 tailnet 中没有其他节点';
+
+  @override
+  String get tailscaleThisDevice => '本机';
+
+  @override
+  String get tailscaleTailnet => 'Tailnet';
+
+  @override
+  String get tailscaleMagicDns => 'MagicDNS';
+
+  @override
+  String get tailscaleHealth => '健康警告';
+
+  @override
+  String get tailscalePing => '延迟检测';
+
+  @override
+  String get tailscalePingAll => '检测全部在线节点';
+
+  @override
+  String get tailscalePingType => '检测方式';
+
+  @override
+  String tailscalePingDirect(String endpoint) {
+    return '直连 ($endpoint)';
+  }
+
+  @override
+  String tailscalePingRelay(String region) {
+    return '中继 (DERP $region)';
+  }
+
+  @override
+  String tailscaleRelay(String region) {
+    return 'DERP $region';
+  }
+
+  @override
+  String get tailscaleConnection => '连接方式';
+
+  @override
+  String get tailscaleTraffic => '流量统计';
+
+  @override
+  String get tailscaleLastHandshake => '上次握手';
+
+  @override
+  String get tailscaleLastSeen => '上次在线';
+
+  @override
+  String get tailscaleAdvertisedRoutes => '子网路由';
+
+  @override
+  String get tailscaleAddRoute => '添加路由';
+
+  @override
+  String tailscaleRouteAdded(String route) {
+    return '已添加路由 $route';
+  }
+
+  @override
+  String get tailscaleCopyIp => '复制 Tailscale IP';
+
+  @override
+  String get tailscaleCopyMagicDns => '复制 MagicDNS 域名';
+
+  @override
+  String get tailscaleForwardPortToPeer => '转发端口到此节点';
+
+  @override
+  String get tailscaleUseAsExitNode => '设为出口节点';
+
+  @override
+  String get tailscaleClearExitNode => '清除出口节点';
+
+  @override
+  String get tailscaleLoginUrlUnavailable => '登录链接尚未就绪，请稍后重试。';
+
+  @override
+  String get taildropEnable => '自动导出接收文件';
+
+  @override
+  String get taildropEnableDesc =>
+      '将收到的 Taildrop 文件自动导出到下方文件夹；关闭后将暂停自动导出，重新开启后继续导出。';
+
+  @override
+  String get taildropSendFile => '发送文件';
+
+  @override
+  String get taildropSendToPeer => '通过 Taildrop 发送文件';
+
+  @override
+  String get taildropSelectPeer => '选择接收节点';
+
+  @override
+  String get taildropNoTargets => '暂无可接收 Taildrop 文件的在线节点';
+
+  @override
+  String get taildropTransfers => '最近传输';
+
+  @override
+  String get taildropNoTransfers => '暂无 Taildrop 传输记录';
+
+  @override
+  String get taildropSending => '发送中';
+
+  @override
+  String get taildropSent => '已发送';
+
+  @override
+  String get taildropReceived => '已接收';
+
+  @override
+  String get taildropCancelled => '已取消';
+
+  @override
+  String get taildropFailed => '失败';
+
+  @override
+  String taildropReceivedFile(String fileName, String size) {
+    return '已通过 Taildrop 接收 $fileName ($size)';
+  }
+
+  @override
+  String taildropReceiveFailed(String fileName, String error) {
+    return '接收 $fileName 失败：$error';
+  }
+
+  @override
+  String get taildropOpenFolder => '打开文件夹';
+
+  @override
+  String get taildropCopyPath => '复制路径';
+
+  @override
+  String get portForwarding => '端口转发';
+
+  @override
+  String get portForwardingDesc => '将本地 TCP/UDP 端口经由规则、Tailscale 或代理转发到远端目标';
+
+  @override
+  String portForwardingSummary(int listening, int total) {
+    return '$listening 运行中 · $total 条规则';
+  }
+
+  @override
+  String get portForwardAdd => '添加端口转发';
+
+  @override
+  String get portForwardEdit => '编辑端口转发';
+
+  @override
+  String get portForwardEmpty => '尚未配置端口转发';
+
+  @override
+  String get portForwardSafeModeNotice => '安全模式下已暂停端口转发。';
+
+  @override
+  String get portForwardStoppedNotice => '启动 FlClash 后将自动激活已启用的端口转发。';
+
+  @override
+  String get portForwardListening => '监听中';
+
+  @override
+  String get portForwardListenHost => '监听地址';
+
+  @override
+  String get portForwardListenHostLocal => '仅本机 (127.0.0.1)';
+
+  @override
+  String get portForwardListenHostLan => '所有网卡 (0.0.0.0)';
+
+  @override
+  String get portForwardListenHostLoopbackV6 => 'IPv6 本机 (::1)';
+
+  @override
+  String get portForwardListenHostCustom => '自定义 IP';
+
+  @override
+  String get portForwardListenHostWarning => '绑定到非回环地址会将该转发端口暴露给局域网内的其他设备。';
+
+  @override
+  String get portForwardListenPort => '监听端口';
+
+  @override
+  String get portForwardTargetHost => '目标主机';
+
+  @override
+  String get portForwardTargetPort => '目标端口';
+
+  @override
+  String get portForwardOutbound => '出站代理';
+
+  @override
+  String get portForwardFollowRules => '跟随分流规则';
+
+  @override
+  String get portForwardPickTailscalePeer => '选择 Tailscale 节点';
+
+  @override
+  String get portForwardCopyLocal => '复制本地地址';
+
+  @override
+  String get portForwardTestTarget => '测试 TCP 连通性';
+
+  @override
+  String get portForwardTestUdpUnsupported => '仅 UDP 转发不支持 TCP 连通性测试。';
+
+  @override
+  String portForwardTestSuccess(String latency, String proxy) {
+    return '目标可达，耗时 $latency ms（经由 $proxy）';
+  }
+
+  @override
+  String portForwardTestFailed(String error) {
+    return '目标不可达：$error';
+  }
+
+  @override
+  String get portForwardProfileTunnels => '配置自带隧道';
+
+  @override
+  String portForwardActiveConns(int count) {
+    return '$count 个活跃连接';
+  }
+
+  @override
+  String get portForwardInvalidListenHost => '请输入有效的 IPv4 或 IPv6 监听地址。';
+
+  @override
+  String get portForwardInvalidPort => '请输入 1 到 65535 之间的端口号。';
+
+  @override
+  String get portForwardInvalidTargetHost => '请输入有效的目标主机名或 IP 地址。';
+
+  @override
+  String portForwardConflict(String rule) {
+    return '监听地址与规则“$rule”冲突。';
+  }
+
+  @override
+  String get portForwardNetworkTcp => 'TCP';
+
+  @override
+  String get portForwardNetworkUdp => 'UDP';
+
+  @override
+  String get portForwardNetworkTcpUdp => 'TCP + UDP';
 }

@@ -187,7 +187,7 @@ var methodHandlers = map[CoreMethod]methodHandler{
 	coreGCMethod:          action(handleForceGC),
 	coreMemoryMethod:      withoutArguments(handleGetMemoryStats),
 
-	configSetupMethod:    command(handleSetupConfig),
+	configSetupMethod:    configSetupHandler,
 	configUpdateMethod:   command(updateConfig),
 	configValidateMethod: withArguments(handleValidateConfig),
 	configDecryptMethod:  withFallible(handleDecryptConfig),
@@ -237,6 +237,46 @@ var methodHandlers = map[CoreMethod]methodHandler{
 
 	probeOutboundIPMethod: withArguments(handleOutboundIp),
 	probeServicesMethod:   withArguments(handleServiceCheck),
+
+	tailscaleStatusMethod:         fallibleWithoutArguments(handleTailscaleStatus),
+	tailscaleStartLoginMethod:     tailscaleStartLoginHandler,
+	tailscalePingMethod:           withFallible(handleTailscalePing),
+	tailscaleSendFileMethod:       withFallible(handleTailscaleSendFile),
+	tailscaleCancelTransferMethod: command(handleTailscaleCancelTransfer),
+	tailscaleSetExitNodeMethod:    command(handleTailscaleSetExitNode),
+
+	tunnelSyncMethod:   tunnelSyncHandler,
+	tunnelStatusMethod: withoutArguments(handleGetPortForwardStatus),
+	tunnelTestMethod:   withFallible(handleTestPortForward),
+}
+
+func configSetupHandler(call *MethodCall) (any, error) {
+	params, err := decodeArguments[SetupParams](call)
+	if err != nil {
+		return nil, err
+	}
+	params.seq = call.seq
+	return nil, handleSetupConfig(&params)
+}
+
+func tailscaleStartLoginHandler(call *MethodCall) (any, error) {
+	var params TailscaleStartLoginParams
+	if len(call.Arguments) > 0 && string(call.Arguments) != "null" {
+		var err error
+		params, err = decodeArguments[TailscaleStartLoginParams](call)
+		if err != nil {
+			return nil, err
+		}
+	}
+	return handleTailscaleStartLogin(params)
+}
+
+func tunnelSyncHandler(call *MethodCall) (any, error) {
+	params, err := decodeArguments[PortForwardSyncParams](call)
+	if err != nil {
+		return nil, err
+	}
+	return handleSyncPortForwards(params, call.seq), nil
 }
 
 func watchRouteHandler(call *MethodCall) (any, error) {

@@ -1,8 +1,10 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
 
 void main() {
   test('old settings retain default Taildrop folder', () {
@@ -353,4 +355,128 @@ void main() {
     );
     expect(raw, snapshot);
   });
+
+  test(
+    'controlUrl validation, exit-node config, and setupOnly normalization',
+    () {
+      expect(isTailscaleControlUrlValid(''), isTrue);
+      expect(
+        isTailscaleControlUrlValid('https://headscale.example.com'),
+        isTrue,
+      );
+      expect(isTailscaleControlUrlValid('http://10.0.0.1:8080'), isTrue);
+      expect(isTailscaleControlUrlValid('ftp://example.com'), isFalse);
+      expect(isTailscaleControlUrlValid('not-a-url'), isFalse);
+
+      expect(normalizeTailscaleControlUrl(''), kDefaultTailscaleControlUrl);
+      expect(
+        normalizeTailscaleControlUrl(' https://hs.local '),
+        'https://hs.local',
+      );
+
+      const props = TailscaleProps(
+        enable: true,
+        controlUrl: 'https://hs.local',
+        exitNode: '100.64.0.9',
+        exitNodeAllowLanAccess: false,
+        taildropEnable: false,
+        dropDir: '/Users/demo/Downloads/Taildrop',
+      );
+      final cfg = applyTailscale(
+        {},
+        props,
+        dropDirOverride: kDesktopTaildropStagingDir,
+      );
+      final node = (cfg['proxies'] as List).single as Map<String, dynamic>;
+      expect(node['control-url'], 'https://hs.local');
+      expect(node['exit-node'], '100.64.0.9');
+      expect(node['exit-node-allow-lan-access'], isFalse);
+      expect(node.containsKey('drop-dir'), isFalse);
+
+      final withDrop = applyTailscale(
+        {},
+        props.copyWith(taildropEnable: true),
+        dropDirOverride: kDesktopTaildropStagingDir,
+      );
+      expect(
+        ((withDrop['proxies'] as List).single as Map)['drop-dir'],
+        kDesktopTaildropStagingDir,
+      );
+
+      expect(
+        props.setupOnly(isDesktop: true),
+        props.copyWith(
+          exitNode: '',
+          exitNodeAllowLanAccess: true,
+          dropDir: defaultTailscaleDropDir,
+        ),
+      );
+      expect(props.setupOnly(isDesktop: false).dropDir, props.dropDir);
+    },
+  );
+
+  test('Windows dropDir validation and resolveDesktopTaildropDir', () {
+    expect(
+      isTailscaleDropDirValid(r'C:\Users\Demo\Taildrop', isWindows: true),
+      isTrue,
+    );
+    expect(isTailscaleDropDirValid('/unix/path', isWindows: true), isFalse);
+    expect(
+      resolveDesktopTaildropDir(
+        defaultTailscaleDropDir,
+        '/home/Downloads/FlClash-Taildrop',
+        isWindows: false,
+      ),
+      '/home/Downloads/FlClash-Taildrop',
+    );
+    expect(
+      resolveDesktopTaildropDir(
+        '/custom/drop',
+        '/home/Downloads/FlClash-Taildrop',
+        isWindows: false,
+      ),
+      '/custom/drop',
+    );
+  });
+
+  test(
+    'DesktopTaildropDrain moves completed files non-clobberingly and ignores partials',
+    () async {
+      final root = await Directory.systemTemp.createTemp(
+        'taildrop_drain_test_',
+      );
+      addTearDown(() => root.delete(recursive: true));
+      final staging = p.join(root.path, 'staging');
+      final dest = p.join(root.path, 'dest');
+      await Directory(staging).create(recursive: true);
+      await Directory(dest).create(recursive: true);
+
+      await File(p.join(dest, 'report.txt')).writeAsString('existing');
+      await File(p.join(staging, 'report.txt')).writeAsString('new-copy');
+      await File(p.join(staging, '.hidden')).writeAsString('ignore');
+      await File(p.join(staging, 'video.mp4.partial')).writeAsString('partial');
+
+      final drain = DesktopTaildropDrain();
+      final moved = await drain.drain(
+        stagingDir: staging,
+        destinationDir: dest,
+      );
+      expect(moved.length, 1);
+      expect(moved.single.fileName, 'report (1).txt');
+      expect(
+        await File(moved.single.destinationPath).readAsString(),
+        'new-copy',
+      );
+      expect(await File(p.join(dest, 'report.txt')).readAsString(), 'existing');
+      expect(await File(p.join(staging, '.hidden')).exists(), isTrue);
+      expect(await File(p.join(staging, 'video.mp4.partial')).exists(), isTrue);
+
+      final sameDirMoved = await drain.drain(
+        stagingDir: dest,
+        destinationDir: dest,
+      );
+      expect(sameDirMoved, isEmpty);
+      expect(await File(p.join(dest, 'report.txt')).exists(), isTrue);
+    },
+  );
 }

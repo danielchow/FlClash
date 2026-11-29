@@ -4391,4 +4391,330 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tailscaleTaildropSettingsFailed =>
       'Impossible d’ouvrir les paramètres de stockage. Accordez à FlClash l’accès à tous les fichiers dans les paramètres Android.';
+
+  @override
+  String get coreDisconnected => 'Cœur déconnecté';
+
+  @override
+  String get refresh => 'Actualiser';
+
+  @override
+  String get duplicate => 'Dupliquer';
+
+  @override
+  String get online => 'En ligne';
+
+  @override
+  String get offline => 'Hors ligne';
+
+  @override
+  String get stopped => 'Arrêté';
+
+  @override
+  String get starting => 'Démarrage';
+
+  @override
+  String get tailscaleControlUrl => 'URL du serveur de contrôle';
+
+  @override
+  String get tailscaleControlUrlDesc =>
+      'URL personnalisée facultative (ex. Headscale). Le routage automatique MagicDNS couvre +.ts.net.';
+
+  @override
+  String get tailscaleControlUrlInvalid =>
+      'Saisissez une URL http:// ou https://, ou laissez vide pour le serveur Tailscale par défaut.';
+
+  @override
+  String get tailscaleExitNode => 'Nœud de sortie';
+
+  @override
+  String get tailscaleExitNodeAuto => 'Automatique (meilleur disponible)';
+
+  @override
+  String get tailscaleExitNodeAllowLan => 'Autoriser l’accès LAN';
+
+  @override
+  String get tailscaleExitNodeAllowLanDesc =>
+      'Garder les appareils du réseau local accessibles lors de l’utilisation d’un nœud de sortie';
+
+  @override
+  String get tailscaleSignIn => 'Se connecter dans le navigateur';
+
+  @override
+  String get tailscaleNeedsLogin => 'Connexion requise';
+
+  @override
+  String get tailscaleNeedsMachineAuth => 'Approbation requise';
+
+  @override
+  String get tailscaleNotConfigured => 'Non configuré';
+
+  @override
+  String get tailscalePeers => 'Pairs';
+
+  @override
+  String tailscalePeersSummary(int online, int total) {
+    return '$online sur $total en ligne';
+  }
+
+  @override
+  String get tailscaleNoPeers => 'Aucun pair trouvé sur ce tailnet';
+
+  @override
+  String get tailscaleThisDevice => 'Cet appareil';
+
+  @override
+  String get tailscaleTailnet => 'Tailnet';
+
+  @override
+  String get tailscaleMagicDns => 'MagicDNS';
+
+  @override
+  String get tailscaleHealth => 'Avertissements d’état';
+
+  @override
+  String get tailscalePing => 'Ping';
+
+  @override
+  String get tailscalePingAll => 'Ping des pairs en ligne';
+
+  @override
+  String get tailscalePingType => 'Mode de ping';
+
+  @override
+  String tailscalePingDirect(String endpoint) {
+    return 'Direct ($endpoint)';
+  }
+
+  @override
+  String tailscalePingRelay(String region) {
+    return 'Relais (DERP $region)';
+  }
+
+  @override
+  String tailscaleRelay(String region) {
+    return 'DERP $region';
+  }
+
+  @override
+  String get tailscaleConnection => 'Connexion';
+
+  @override
+  String get tailscaleTraffic => 'Trafic';
+
+  @override
+  String get tailscaleLastHandshake => 'Dernière négociation';
+
+  @override
+  String get tailscaleLastSeen => 'Vu pour la dernière fois';
+
+  @override
+  String get tailscaleAdvertisedRoutes => 'Routes de sous-réseau';
+
+  @override
+  String get tailscaleAddRoute => 'Ajouter la route';
+
+  @override
+  String tailscaleRouteAdded(String route) {
+    return 'Route ajoutée : $route';
+  }
+
+  @override
+  String get tailscaleCopyIp => 'Copier l’IP Tailscale';
+
+  @override
+  String get tailscaleCopyMagicDns => 'Copier MagicDNS';
+
+  @override
+  String get tailscaleForwardPortToPeer => 'Rediriger un port vers ce pair';
+
+  @override
+  String get tailscaleUseAsExitNode => 'Utiliser comme nœud de sortie';
+
+  @override
+  String get tailscaleClearExitNode => 'Retirer le nœud de sortie';
+
+  @override
+  String get tailscaleLoginUrlUnavailable =>
+      'Le lien de connexion n’est pas encore prêt. Réessayez dans un instant.';
+
+  @override
+  String get taildropEnable => 'Exporter automatiquement les fichiers reçus';
+
+  @override
+  String get taildropEnableDesc =>
+      'Exporte les fichiers Taildrop entrants dans le dossier ci-dessous. La désactivation met l’export en pause.';
+
+  @override
+  String get taildropSendFile => 'Envoyer un fichier';
+
+  @override
+  String get taildropSendToPeer => 'Envoyer un fichier via Taildrop';
+
+  @override
+  String get taildropSelectPeer => 'Choisir le pair destinataire';
+
+  @override
+  String get taildropNoTargets =>
+      'Aucun pair en ligne ne peut recevoir de fichiers Taildrop';
+
+  @override
+  String get taildropTransfers => 'Transferts récents';
+
+  @override
+  String get taildropNoTransfers => 'Aucun transfert Taildrop pour l’instant';
+
+  @override
+  String get taildropSending => 'Envoi';
+
+  @override
+  String get taildropSent => 'Envoyé';
+
+  @override
+  String get taildropReceived => 'Reçu';
+
+  @override
+  String get taildropCancelled => 'Annulé';
+
+  @override
+  String get taildropFailed => 'Échec';
+
+  @override
+  String taildropReceivedFile(String fileName, String size) {
+    return 'Reçu $fileName ($size) via Taildrop';
+  }
+
+  @override
+  String taildropReceiveFailed(String fileName, String error) {
+    return 'Échec de réception de $fileName : $error';
+  }
+
+  @override
+  String get taildropOpenFolder => 'Ouvrir le dossier';
+
+  @override
+  String get taildropCopyPath => 'Copier le chemin';
+
+  @override
+  String get portForwarding => 'Redirection de ports';
+
+  @override
+  String get portForwardingDesc =>
+      'Redirige des ports TCP/UDP locaux via les règles, Tailscale ou un proxy';
+
+  @override
+  String portForwardingSummary(int listening, int total) {
+    return '$listening actifs · $total règles';
+  }
+
+  @override
+  String get portForwardAdd => 'Ajouter une redirection';
+
+  @override
+  String get portForwardEdit => 'Modifier la redirection';
+
+  @override
+  String get portForwardEmpty => 'Aucune redirection de port configurée';
+
+  @override
+  String get portForwardSafeModeNotice =>
+      'La redirection de ports est suspendue en mode sans échec.';
+
+  @override
+  String get portForwardStoppedNotice =>
+      'Démarrez FlClash pour activer les redirections de ports activées.';
+
+  @override
+  String get portForwardListening => 'À l’écoute';
+
+  @override
+  String get portForwardListenHost => 'Adresse d’écoute';
+
+  @override
+  String get portForwardListenHostLocal =>
+      'Boucle locale uniquement (127.0.0.1)';
+
+  @override
+  String get portForwardListenHostLan => 'Toutes les interfaces (0.0.0.0)';
+
+  @override
+  String get portForwardListenHostLoopbackV6 => 'Boucle locale IPv6 (::1)';
+
+  @override
+  String get portForwardListenHostCustom => 'IP personnalisée';
+
+  @override
+  String get portForwardListenHostWarning =>
+      'Lier une adresse non locale expose ce port redirigé aux autres appareils du réseau.';
+
+  @override
+  String get portForwardListenPort => 'Port d’écoute';
+
+  @override
+  String get portForwardTargetHost => 'Hôte cible';
+
+  @override
+  String get portForwardTargetPort => 'Port cible';
+
+  @override
+  String get portForwardOutbound => 'Sortie';
+
+  @override
+  String get portForwardFollowRules => 'Suivre les règles';
+
+  @override
+  String get portForwardPickTailscalePeer => 'Choisir un pair Tailscale';
+
+  @override
+  String get portForwardCopyLocal => 'Copier l’adresse locale';
+
+  @override
+  String get portForwardTestTarget => 'Tester la cible TCP';
+
+  @override
+  String get portForwardTestUdpUnsupported =>
+      'Le test TCP n’est pas disponible pour les redirections UDP uniquement.';
+
+  @override
+  String portForwardTestSuccess(String latency, String proxy) {
+    return 'Joignable en $latency ms via $proxy';
+  }
+
+  @override
+  String portForwardTestFailed(String error) {
+    return 'Cible injoignable : $error';
+  }
+
+  @override
+  String get portForwardProfileTunnels => 'Tunnels du profil';
+
+  @override
+  String portForwardActiveConns(int count) {
+    return '$count actives';
+  }
+
+  @override
+  String get portForwardInvalidListenHost =>
+      'Saisissez une adresse d’écoute IPv4 ou IPv6 valide.';
+
+  @override
+  String get portForwardInvalidPort => 'Saisissez un port entre 1 et 65535.';
+
+  @override
+  String get portForwardInvalidTargetHost =>
+      'Saisissez un nom d’hôte ou une adresse IP cible valide.';
+
+  @override
+  String portForwardConflict(String rule) {
+    return 'L’adresse d’écoute entre en conflit avec la règle « $rule ».';
+  }
+
+  @override
+  String get portForwardNetworkTcp => 'TCP';
+
+  @override
+  String get portForwardNetworkUdp => 'UDP';
+
+  @override
+  String get portForwardNetworkTcpUdp => 'TCP + UDP';
 }

@@ -392,6 +392,111 @@ abstract class CoreHandlerInterface {
     );
   }
 
+  Future<TailscaleStatus> getTailscaleStatus() {
+    return _query(
+      CoreMethod.tailscaleStatus,
+      _model(TailscaleStatus.fromJson),
+      timeout: const Duration(seconds: 15),
+    );
+  }
+
+  Future<TailscaleLoginResult> startTailscaleLogin({bool force = false}) {
+    return _query(
+      CoreMethod.tailscaleStartLogin,
+      _model(TailscaleLoginResult.fromJson),
+      arguments: {'force': force},
+      timeout: const Duration(seconds: 20),
+    );
+  }
+
+  Future<TailscalePingResult> pingTailscalePeer({
+    required String ip,
+    TailscalePingType type = TailscalePingType.disco,
+    int timeoutMs = 5000,
+  }) {
+    return _query(
+      CoreMethod.tailscalePing,
+      _model(TailscalePingResult.fromJson),
+      arguments: {'ip': ip, 'type': type.name, 'timeout-ms': timeoutMs},
+      timeout: coreGuardFor(timeoutMs),
+    );
+  }
+
+  Future<TaildropTransfer> sendTaildropFile({
+    required String transferId,
+    required String targetId,
+    required String peerName,
+    required String fileName,
+    required String stagedName,
+  }) {
+    return _query(
+      CoreMethod.tailscaleSendFile,
+      _model(TaildropTransfer.fromJson),
+      arguments: {
+        'transfer-id': transferId,
+        'target-id': targetId,
+        'peer-name': peerName,
+        'file-name': fileName,
+        'staged-name': stagedName,
+      },
+      timeout: const Duration(minutes: 30),
+    );
+  }
+
+  Future<void> cancelTaildropTransfer(String transferId) {
+    return _command(
+      CoreMethod.tailscaleCancelTransfer,
+      arguments: {'transfer-id': transferId},
+    );
+  }
+
+  Future<void> setTailscaleExitNode({
+    required String exitNode,
+    bool? allowLanAccess,
+  }) {
+    return _command(
+      CoreMethod.tailscaleSetExitNode,
+      arguments: {'exit-node': exitNode, 'allow-lan-access': ?allowLanAccess},
+      timeout: const Duration(seconds: 20),
+    );
+  }
+
+  Future<PortForwardSnapshot> syncPortForwards(List<PortForward> rules) {
+    return _query(
+      CoreMethod.tunnelSync,
+      _model(PortForwardSnapshot.fromJson),
+      arguments: {
+        'rules': [for (final rule in rules) rule.toJson()],
+      },
+    );
+  }
+
+  Future<PortForwardSnapshot> getPortForwardStatus() {
+    return _query(
+      CoreMethod.tunnelStatus,
+      _model(PortForwardSnapshot.fromJson),
+    );
+  }
+
+  Future<PortForwardTestResult> testPortForward({
+    required String targetHost,
+    required int targetPort,
+    String proxy = '',
+    int timeoutMs = 5000,
+  }) {
+    return _query(
+      CoreMethod.tunnelTest,
+      _model(PortForwardTestResult.fromJson),
+      arguments: {
+        'target-host': targetHost,
+        'target-port': targetPort,
+        'proxy': proxy,
+        'timeout-ms': timeoutMs,
+      },
+      timeout: coreGuardFor(timeoutMs),
+    );
+  }
+
   Future<MitmCertificate?> getMitmCertificate() {
     return _find(CoreMethod.mitmCertificate, _model(MitmCertificate.fromJson));
   }

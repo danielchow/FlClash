@@ -4338,4 +4338,329 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get tailscaleTaildropSettingsFailed =>
       'Не удалось открыть настройки хранилища. Выдайте FlClash доступ ко всем файлам в настройках Android.';
+
+  @override
+  String get coreDisconnected => 'Ядро отключено';
+
+  @override
+  String get refresh => 'Обновить';
+
+  @override
+  String get duplicate => 'Дублировать';
+
+  @override
+  String get online => 'В сети';
+
+  @override
+  String get offline => 'Не в сети';
+
+  @override
+  String get stopped => 'Остановлено';
+
+  @override
+  String get starting => 'Запуск';
+
+  @override
+  String get tailscaleControlUrl => 'URL сервера управления';
+
+  @override
+  String get tailscaleControlUrlDesc =>
+      'Необязательный URL (например, Headscale). Встроенная маршрутизация MagicDNS охватывает +.ts.net.';
+
+  @override
+  String get tailscaleControlUrlInvalid =>
+      'Введите URL http:// или https:// или оставьте пустым для сервера Tailscale по умолчанию.';
+
+  @override
+  String get tailscaleExitNode => 'Выходной узел';
+
+  @override
+  String get tailscaleExitNodeAuto => 'Автоматически (лучший)';
+
+  @override
+  String get tailscaleExitNodeAllowLan => 'Разрешить доступ к LAN';
+
+  @override
+  String get tailscaleExitNodeAllowLanDesc =>
+      'Сохранять доступ к устройствам локальной сети при использовании выходного узла';
+
+  @override
+  String get tailscaleSignIn => 'Войти в браузере';
+
+  @override
+  String get tailscaleNeedsLogin => 'Требуется вход';
+
+  @override
+  String get tailscaleNeedsMachineAuth => 'Ожидает подтверждения';
+
+  @override
+  String get tailscaleNotConfigured => 'Не настроено';
+
+  @override
+  String get tailscalePeers => 'Узлы';
+
+  @override
+  String tailscalePeersSummary(int online, int total) {
+    return '$online из $total в сети';
+  }
+
+  @override
+  String get tailscaleNoPeers => 'В этом tailnet узлы не найдены';
+
+  @override
+  String get tailscaleThisDevice => 'Это устройство';
+
+  @override
+  String get tailscaleTailnet => 'Tailnet';
+
+  @override
+  String get tailscaleMagicDns => 'MagicDNS';
+
+  @override
+  String get tailscaleHealth => 'Предупреждения состояния';
+
+  @override
+  String get tailscalePing => 'Пинг';
+
+  @override
+  String get tailscalePingAll => 'Пинг всех узлов в сети';
+
+  @override
+  String get tailscalePingType => 'Режим пинга';
+
+  @override
+  String tailscalePingDirect(String endpoint) {
+    return 'Прямой ($endpoint)';
+  }
+
+  @override
+  String tailscalePingRelay(String region) {
+    return 'Реле (DERP $region)';
+  }
+
+  @override
+  String tailscaleRelay(String region) {
+    return 'DERP $region';
+  }
+
+  @override
+  String get tailscaleConnection => 'Соединение';
+
+  @override
+  String get tailscaleTraffic => 'Трафик';
+
+  @override
+  String get tailscaleLastHandshake => 'Последнее рукопожатие';
+
+  @override
+  String get tailscaleLastSeen => 'Был в сети';
+
+  @override
+  String get tailscaleAdvertisedRoutes => 'Маршруты подсетей';
+
+  @override
+  String get tailscaleAddRoute => 'Добавить маршрут';
+
+  @override
+  String tailscaleRouteAdded(String route) {
+    return 'Добавлен маршрут $route';
+  }
+
+  @override
+  String get tailscaleCopyIp => 'Копировать IP Tailscale';
+
+  @override
+  String get tailscaleCopyMagicDns => 'Копировать MagicDNS';
+
+  @override
+  String get tailscaleForwardPortToPeer => 'Пробросить порт к этому узлу';
+
+  @override
+  String get tailscaleUseAsExitNode => 'Использовать как выходной узел';
+
+  @override
+  String get tailscaleClearExitNode => 'Сбросить выходной узел';
+
+  @override
+  String get tailscaleLoginUrlUnavailable =>
+      'Ссылка для входа ещё не готова. Попробуйте чуть позже.';
+
+  @override
+  String get taildropEnable => 'Автоэкспорт принятых файлов';
+
+  @override
+  String get taildropEnableDesc =>
+      'Автоматически сохранять входящие файлы Taildrop в папку ниже. Отключение приостанавливает экспорт до повторного включения.';
+
+  @override
+  String get taildropSendFile => 'Отправить файл';
+
+  @override
+  String get taildropSendToPeer => 'Отправить файл через Taildrop';
+
+  @override
+  String get taildropSelectPeer => 'Выберите узел-получатель';
+
+  @override
+  String get taildropNoTargets =>
+      'Нет узлов в сети, способных принимать файлы Taildrop';
+
+  @override
+  String get taildropTransfers => 'Недавние передачи';
+
+  @override
+  String get taildropNoTransfers => 'Передач Taildrop пока нет';
+
+  @override
+  String get taildropSending => 'Отправка';
+
+  @override
+  String get taildropSent => 'Отправлено';
+
+  @override
+  String get taildropReceived => 'Получено';
+
+  @override
+  String get taildropCancelled => 'Отменено';
+
+  @override
+  String get taildropFailed => 'Ошибка';
+
+  @override
+  String taildropReceivedFile(String fileName, String size) {
+    return 'Получен файл $fileName ($size) через Taildrop';
+  }
+
+  @override
+  String taildropReceiveFailed(String fileName, String error) {
+    return 'Не удалось получить $fileName: $error';
+  }
+
+  @override
+  String get taildropOpenFolder => 'Открыть папку';
+
+  @override
+  String get taildropCopyPath => 'Копировать путь';
+
+  @override
+  String get portForwarding => 'Проброс портов';
+
+  @override
+  String get portForwardingDesc =>
+      'Проброс локальных портов TCP/UDP через правила, Tailscale или прокси';
+
+  @override
+  String portForwardingSummary(int listening, int total) {
+    return '$listening активных · $total правил';
+  }
+
+  @override
+  String get portForwardAdd => 'Добавить проброс порта';
+
+  @override
+  String get portForwardEdit => 'Редактировать проброс порта';
+
+  @override
+  String get portForwardEmpty => 'Пробросы портов не настроены';
+
+  @override
+  String get portForwardSafeModeNotice =>
+      'Проброс портов приостановлен в безопасном режиме.';
+
+  @override
+  String get portForwardStoppedNotice =>
+      'Запустите FlClash, чтобы активировать включённые пробросы портов.';
+
+  @override
+  String get portForwardListening => 'Слушает';
+
+  @override
+  String get portForwardListenHost => 'Адрес прослушивания';
+
+  @override
+  String get portForwardListenHostLocal => 'Только loopback (127.0.0.1)';
+
+  @override
+  String get portForwardListenHostLan => 'Все интерфейсы (0.0.0.0)';
+
+  @override
+  String get portForwardListenHostLoopbackV6 => 'IPv6 loopback (::1)';
+
+  @override
+  String get portForwardListenHostCustom => 'Свой IP';
+
+  @override
+  String get portForwardListenHostWarning =>
+      'Привязка к не-loopback адресу откроет проброшенный порт другим устройствам в вашей сети.';
+
+  @override
+  String get portForwardListenPort => 'Локальный порт';
+
+  @override
+  String get portForwardTargetHost => 'Целевой хост';
+
+  @override
+  String get portForwardTargetPort => 'Целевой порт';
+
+  @override
+  String get portForwardOutbound => 'Исходящий';
+
+  @override
+  String get portForwardFollowRules => 'По правилам';
+
+  @override
+  String get portForwardPickTailscalePeer => 'Выбрать узел Tailscale';
+
+  @override
+  String get portForwardCopyLocal => 'Копировать локальный адрес';
+
+  @override
+  String get portForwardTestTarget => 'Проверить TCP-цель';
+
+  @override
+  String get portForwardTestUdpUnsupported =>
+      'Проверка TCP недоступна для правил только UDP.';
+
+  @override
+  String portForwardTestSuccess(String latency, String proxy) {
+    return 'Доступно за $latency мс через $proxy';
+  }
+
+  @override
+  String portForwardTestFailed(String error) {
+    return 'Цель недоступна: $error';
+  }
+
+  @override
+  String get portForwardProfileTunnels => 'Туннели профиля';
+
+  @override
+  String portForwardActiveConns(int count) {
+    return '$count активных';
+  }
+
+  @override
+  String get portForwardInvalidListenHost =>
+      'Введите корректный IPv4 или IPv6 адрес прослушивания.';
+
+  @override
+  String get portForwardInvalidPort => 'Введите порт от 1 до 65535.';
+
+  @override
+  String get portForwardInvalidTargetHost =>
+      'Введите корректное имя хоста или IP-адрес цели.';
+
+  @override
+  String portForwardConflict(String rule) {
+    return 'Адрес прослушивания конфликтует с правилом «$rule».';
+  }
+
+  @override
+  String get portForwardNetworkTcp => 'TCP';
+
+  @override
+  String get portForwardNetworkUdp => 'UDP';
+
+  @override
+  String get portForwardNetworkTcpUdp => 'TCP + UDP';
 }

@@ -1443,5 +1443,200 @@
   "tailscaleTaildropDesc": "Tap to grant storage access (All files access on Android 11+). Files are saved to the configured folder; existing files are not moved when you change it.",
   "tailscaleTaildropFolder": "Received files folder",
   "tailscaleTaildropFolderInvalid": "Enter an absolute folder path, such as /storage/emulated/0/Download/Taildrop, or leave empty to restore the default.",
-  "tailscaleTaildropSettingsFailed": "Could not open storage settings. Grant FlClash All files access in Android Settings."
+  "tailscaleTaildropSettingsFailed": "Could not open storage settings. Grant FlClash All files access in Android Settings.",
+  "coreDisconnected": "Core disconnected",
+  "refresh": "Refresh",
+  "duplicate": "Duplicate",
+  "online": "Online",
+  "offline": "Offline",
+  "stopped": "Stopped",
+  "starting": "Starting",
+  "tailscaleControlUrl": "Control server URL",
+  "tailscaleControlUrlDesc": "Optional custom control URL (e.g. Headscale). Built-in MagicDNS auto-routing covers +.ts.net.",
+  "tailscaleControlUrlInvalid": "Enter an http:// or https:// URL, or leave empty for the default Tailscale server.",
+  "tailscaleExitNode": "Exit node",
+  "tailscaleExitNodeAuto": "Automatic (best available)",
+  "tailscaleExitNodeAllowLan": "Allow LAN access",
+  "tailscaleExitNodeAllowLanDesc": "Keep local network devices reachable while routing through an exit node",
+  "tailscaleSignIn": "Sign in in browser",
+  "tailscaleNeedsLogin": "Needs sign-in",
+  "tailscaleNeedsMachineAuth": "Needs approval",
+  "tailscaleNotConfigured": "Not configured",
+  "tailscalePeers": "Peers",
+  "tailscalePeersSummary": "{online} of {total} online",
+  "@tailscalePeersSummary": {
+    "placeholders": {
+      "online": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tailscaleNoPeers": "No peers found on this tailnet",
+  "tailscaleThisDevice": "This device",
+  "tailscaleTailnet": "Tailnet",
+  "tailscaleMagicDns": "MagicDNS",
+  "tailscaleHealth": "Health warnings",
+  "tailscalePing": "Ping",
+  "tailscalePingAll": "Ping online peers",
+  "tailscalePingType": "Ping mode",
+  "tailscalePingDirect": "Direct ({endpoint})",
+  "@tailscalePingDirect": {
+    "placeholders": {
+      "endpoint": {
+        "type": "String"
+      }
+    }
+  },
+  "tailscalePingRelay": "Relay (DERP {region})",
+  "@tailscalePingRelay": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "tailscaleRelay": "DERP {region}",
+  "@tailscaleRelay": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "tailscaleConnection": "Connection",
+  "tailscaleTraffic": "Traffic",
+  "tailscaleLastHandshake": "Last handshake",
+  "tailscaleLastSeen": "Last seen",
+  "tailscaleAdvertisedRoutes": "Subnet routes",
+  "tailscaleAddRoute": "Add route",
+  "tailscaleRouteAdded": "Added route {route}",
+  "@tailscaleRouteAdded": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
+  "tailscaleCopyIp": "Copy Tailscale IP",
+  "tailscaleCopyMagicDns": "Copy MagicDNS",
+  "tailscaleForwardPortToPeer": "Forward port to peer",
+  "tailscaleUseAsExitNode": "Use as exit node",
+  "tailscaleClearExitNode": "Clear exit node",
+  "tailscaleLoginUrlUnavailable": "Login link is not ready yet. Try again in a moment.",
+  "taildropEnable": "Auto-export received files",
+  "taildropEnableDesc": "Export incoming Taildrop files into the folder below. Disabling pauses automatic export until re-enabled.",
+  "taildropSendFile": "Send file",
+  "taildropSendToPeer": "Send file via Taildrop",
+  "taildropSelectPeer": "Select recipient peer",
+  "taildropNoTargets": "No online peers can receive Taildrop files",
+  "taildropTransfers": "Recent transfers",
+  "taildropNoTransfers": "No Taildrop transfers yet",
+  "taildropSending": "Sending",
+  "taildropSent": "Sent",
+  "taildropReceived": "Received",
+  "taildropCancelled": "Cancelled",
+  "taildropFailed": "Failed",
+  "taildropReceivedFile": "Received {fileName} ({size}) via Taildrop",
+  "@taildropReceivedFile": {
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "taildropReceiveFailed": "Failed to receive {fileName}: {error}",
+  "@taildropReceiveFailed": {
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "taildropOpenFolder": "Open folder",
+  "taildropCopyPath": "Copy path",
+  "portForwarding": "Port forwarding",
+  "portForwardingDesc": "Forward local TCP/UDP ports through rules, Tailscale, or proxies",
+  "portForwardingSummary": "{listening} active · {total} rules",
+  "@portForwardingSummary": {
+    "placeholders": {
+      "listening": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "portForwardAdd": "Add port forward",
+  "portForwardEdit": "Edit port forward",
+  "portForwardEmpty": "No port forwards configured",
+  "portForwardSafeModeNotice": "Port forwarding is paused in Safe Mode.",
+  "portForwardStoppedNotice": "Start FlClash to activate enabled port forwards.",
+  "portForwardListening": "Listening",
+  "portForwardListenHost": "Listen address",
+  "portForwardListenHostLocal": "Loopback only (127.0.0.1)",
+  "portForwardListenHostLan": "All interfaces (0.0.0.0)",
+  "portForwardListenHostLoopbackV6": "IPv6 loopback (::1)",
+  "portForwardListenHostCustom": "Custom IP",
+  "portForwardListenHostWarning": "Binding to a non-loopback address exposes this forwarded port to other devices on your network.",
+  "portForwardListenPort": "Listen port",
+  "portForwardTargetHost": "Target host",
+  "portForwardTargetPort": "Target port",
+  "portForwardOutbound": "Outbound",
+  "portForwardFollowRules": "Follow rules",
+  "portForwardPickTailscalePeer": "Pick Tailscale peer",
+  "portForwardCopyLocal": "Copy local address",
+  "portForwardTestTarget": "Test TCP target",
+  "portForwardTestUdpUnsupported": "TCP reachability test is unavailable for UDP-only forwards.",
+  "portForwardTestSuccess": "Reachable in {latency} ms via {proxy}",
+  "@portForwardTestSuccess": {
+    "placeholders": {
+      "latency": {
+        "type": "String"
+      },
+      "proxy": {
+        "type": "String"
+      }
+    }
+  },
+  "portForwardTestFailed": "Target unreachable: {error}",
+  "@portForwardTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "portForwardProfileTunnels": "Profile tunnels",
+  "portForwardActiveConns": "{count} active",
+  "@portForwardActiveConns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "portForwardInvalidListenHost": "Enter a valid IPv4 or IPv6 listen address.",
+  "portForwardInvalidPort": "Enter a port between 1 and 65535.",
+  "portForwardInvalidTargetHost": "Enter a valid target hostname or IP address.",
+  "portForwardConflict": "Listen address conflicts with rule \"{rule}\".",
+  "@portForwardConflict": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "portForwardNetworkTcp": "TCP",
+  "portForwardNetworkUdp": "UDP",
+  "portForwardNetworkTcpUdp": "TCP + UDP"
 }

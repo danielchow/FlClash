@@ -633,6 +633,58 @@ abstract class _$TailscaleSetting extends $Notifier<TailscaleProps> {
   }
 }
 
+@ProviderFor(PortForwards)
+final portForwardsProvider = PortForwardsProvider._();
+
+final class PortForwardsProvider
+    extends $NotifierProvider<PortForwards, List<PortForward>> {
+  PortForwardsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'portForwardsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$portForwardsHash();
+
+  @$internal
+  @override
+  PortForwards create() => PortForwards();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(List<PortForward> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<List<PortForward>>(value),
+    );
+  }
+}
+
+String _$portForwardsHash() => r'7feeb00945c6ba8eb6fc483ddddc07c6e02011c8';
+
+abstract class _$PortForwards extends $Notifier<List<PortForward>> {
+  List<PortForward> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<List<PortForward>, List<PortForward>>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<List<PortForward>, List<PortForward>>,
+              List<PortForward>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
 @ProviderFor(_config)
 final configProvider = _ConfigProvider._();
 
@@ -671,4 +723,4 @@ final class _ConfigProvider extends $FunctionalProvider<Config, Config, Config>
   }
 }
 
-String _$_configHash() => r'd9595a420724193502e096a1e210b96a3a1706ba';
+String _$_configHash() => r'984d31e5cdba6c0f6f148674bd37dc6e0105defc';

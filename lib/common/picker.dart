@@ -11,6 +11,18 @@ class Picker {
     return FilePicker.pickFile(initialDirectory: await appPath.downloadDirPath);
   }
 
+  Future<List<PlatformFile>> pickFiles() async {
+    return FilePicker.pickFiles(
+      initialDirectory: await appPath.downloadDirPath,
+    );
+  }
+
+  Future<void> clearTemporaryFiles() async {
+    try {
+      await FilePicker.clearTemporaryFiles();
+    } catch (_) {}
+  }
+
   Future<Uri?> saveFile(String fileName, Uint8List bytes) async {
     final uri = await FilePicker.saveFile(
       fileName: fileName,

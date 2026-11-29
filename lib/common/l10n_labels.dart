@@ -209,3 +209,50 @@ extension ServiceStartFailureL10n on ServiceStartFailure {
     };
   }
 }
+
+extension PortForwardNetworkL10n on PortForwardNetwork {
+  String get label {
+    final l = currentAppLocalizations;
+    return switch (this) {
+      PortForwardNetwork.tcp => l.portForwardNetworkTcp,
+      PortForwardNetwork.udp => l.portForwardNetworkUdp,
+      PortForwardNetwork.tcpUdp => l.portForwardNetworkTcpUdp,
+    };
+  }
+}
+
+extension PortForwardStateL10n on PortForwardState {
+  String get label {
+    final l = currentAppLocalizations;
+    return switch (this) {
+      PortForwardState.listening => l.portForwardListening,
+      PortForwardState.stopped => l.stopped,
+      PortForwardState.disabled => l.disabled,
+      PortForwardState.error => l.error,
+    };
+  }
+}
+
+extension TaildropTransferStatusL10n on TaildropTransferStatus {
+  String label({required TaildropTransferDirection direction}) {
+    final l = currentAppLocalizations;
+    return switch (this) {
+      TaildropTransferStatus.sending => l.taildropSending,
+      TaildropTransferStatus.done =>
+        direction == TaildropTransferDirection.send
+            ? l.taildropSent
+            : l.taildropReceived,
+      TaildropTransferStatus.cancelled => l.taildropCancelled,
+      TaildropTransferStatus.failed => l.taildropFailed,
+    };
+  }
+}
+
+extension TailscalePingTypeL10n on TailscalePingType {
+  String get label => switch (this) {
+    TailscalePingType.disco => 'DISCO',
+    TailscalePingType.tsmp => 'TSMP',
+    TailscalePingType.icmp => 'ICMP',
+    TailscalePingType.peerapi => 'PeerAPI',
+  };
+}

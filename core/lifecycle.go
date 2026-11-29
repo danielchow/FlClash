@@ -32,6 +32,7 @@ func handleInit(params *InitParams) error {
 	constant.SetHomeDir(params.HomeDir)
 	initOwnership(params.HomeDir)
 	clearSpilledResponses()
+	clearTaildropOutbox()
 	isInit.Store(true)
 	return nil
 }
@@ -59,6 +60,8 @@ func handleStopListener() {
 	configMu.Lock()
 	defer configMu.Unlock()
 	setRunning(false)
+	reconcileManagedTunnels(false)
+	listener.PatchTunnel(nil, tunnel.Tunnel)
 	listener.StopListener()
 	resolver.ResetConnection()
 	bumpRouteEpoch()
@@ -69,6 +72,8 @@ func updateListeners(cfg *config.Config) {
 		return
 	}
 	general := cfg.General
+	reconcileManagedTunnels(true)
+	listener.PatchTunnel(cfg.Tunnels, tunnel.Tunnel)
 	listener.PatchInboundListeners(cfg.Listeners, tunnel.Tunnel, true)
 
 	listener.SetAllowLan(general.AllowLan)
@@ -96,6 +101,9 @@ func handleShutdown() {
 
 	configMu.Lock()
 	setRunning(false)
+	reconcileManagedTunnels(false)
+	managedPortForwards.setProfileTunnels(nil)
+	listener.PatchTunnel(nil, tunnel.Tunnel)
 	listener.StopListener()
 	updater.StopGeoUpdater()
 	closeReplacedTailscaleOutbounds(snapshotManagedTailscaleOutbounds(), nil)

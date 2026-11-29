@@ -48,6 +48,8 @@ abstract mixin class CoreEventListener {
   void onRouteChanged(RouteSnapshot snapshot) {}
 
   void onDialerLoop(String proxyName) {}
+
+  void onTaildrop(TaildropTransfer transfer) {}
 }
 
 class CoreEventManager {
@@ -109,6 +111,13 @@ class CoreEventManager {
               break;
             case CoreEventType.dialerLoop:
               listener.onDialerLoop(event.data as String);
+              break;
+            case CoreEventType.taildrop:
+              listener.onTaildrop(
+                TaildropTransfer.fromJson(
+                  Map<String, Object?>.from(event.data),
+                ),
+              );
               break;
           }
         } catch (error) {

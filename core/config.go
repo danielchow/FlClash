@@ -20,6 +20,7 @@ import (
 	"github.com/metacubex/mihomo/hub"
 	"github.com/metacubex/mihomo/hub/executor"
 	"github.com/metacubex/mihomo/hub/route"
+	"github.com/metacubex/mihomo/listener"
 	authStore "github.com/metacubex/mihomo/listener/auth"
 	LC "github.com/metacubex/mihomo/listener/config"
 	"github.com/metacubex/mihomo/log"
@@ -161,8 +162,25 @@ func applyConfig(params *SetupParams) error {
 	}
 
 	prevTailscale := snapshotManagedTailscaleOutbounds()
+	profileTunnels := cfg.Tunnels
+	if !isRunning.Load() {
+		cfg.Tunnels = nil
+	}
 	currentConfig = cfg
 	hub.ApplyConfig(cfg)
+	cfg.Tunnels = profileTunnels
+	managedPortForwards.setProfileTunnels(profileTunnels)
+	if params.PortForwards != nil {
+		seq := params.seq
+		if seq == 0 {
+			seq = methodCallSeq.Add(1)
+		}
+		managedPortForwards.setDesiredIfLatest(*params.PortForwards, seq)
+	}
+	if !isRunning.Load() {
+		listener.PatchTunnel(nil, tunnel.Tunnel)
+		reconcileManagedTunnels(false)
+	}
 	currentTailscale := snapshotManagedTailscaleOutbounds()
 	if len(prevTailscale) > 0 {
 		safeGo("closeTailscale", func() {

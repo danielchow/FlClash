@@ -118,6 +118,41 @@ class TailscaleSetting extends _$TailscaleSetting
   }
 }
 
+@riverpod
+class PortForwards extends _$PortForwards with AutoDisposeNotifierMixin {
+  @override
+  List<PortForward> build() {
+    return const [];
+  }
+
+  void add(PortForward rule) {
+    update((state) => [...state, rule]);
+  }
+
+  void updateRule(PortForward rule) {
+    update(
+      (state) => [for (final item in state) item.id == rule.id ? rule : item],
+    );
+  }
+
+  void toggle(String id, bool enable) {
+    update(
+      (state) => [
+        for (final item in state)
+          item.id == id ? item.copyWith(enable: enable) : item,
+      ],
+    );
+  }
+
+  void remove(String id) {
+    update((state) => state.where((item) => item.id != id).toList());
+  }
+
+  void removeIds(Set<String> ids) {
+    update((state) => state.where((item) => !ids.contains(item.id)).toList());
+  }
+}
+
 @Riverpod(name: 'configProvider')
 Config _config(Ref ref) {
   final appSettingProps = ref.watch(appSettingProvider);
@@ -132,6 +167,7 @@ Config _config(Ref ref) {
   final patchClashConfig = ref.watch(patchClashConfigProvider);
   final excludeSSIDs = ref.watch(excludeSSIDsProvider);
   final tailscaleProps = ref.watch(tailscaleSettingProvider);
+  final portForwards = ref.watch(portForwardsProvider);
   return Config(
     appSettingProps: appSettingProps,
     windowProps: windowProps,
@@ -145,6 +181,7 @@ Config _config(Ref ref) {
     patchClashConfig: patchClashConfig,
     excludeSSIDs: excludeSSIDs,
     tailscaleProps: tailscaleProps,
+    portForwards: portForwards,
   );
 }
 
@@ -163,6 +200,7 @@ void writeConfig(Ref ref, Config config) {
       .ensureControllerSecret();
   ref.read(excludeSSIDsProvider.notifier).value = config.excludeSSIDs;
   ref.read(tailscaleSettingProvider.notifier).value = config.tailscaleProps;
+  ref.read(portForwardsProvider.notifier).value = config.portForwards;
 }
 
 List<Override> buildConfigOverrides(Config config) {
@@ -185,5 +223,6 @@ List<Override> buildConfigOverrides(Config config) {
     ),
     excludeSSIDsProvider.overrideWithBuild((_, _) => config.excludeSSIDs),
     tailscaleSettingProvider.overrideWithBuild((_, _) => config.tailscaleProps),
+    portForwardsProvider.overrideWithBuild((_, _) => config.portForwards),
   ];
 }

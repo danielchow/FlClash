@@ -191,6 +191,83 @@ class _RecordingCoreHandler extends CoreHandlerInterface {
         'route-version': 3,
         'held': [true, false],
       },
+      CoreMethod.tailscaleStatus => {
+        'configured': true,
+        'proxy-name': 'FLCLASH-TAILSCALE',
+        'backend-state': 'Running',
+        'tailnet-name': 'demo.ts.net',
+        'magic-dns-suffix': 'tail123.ts.net',
+        'magic-dns-enabled': true,
+        'taildrop-enabled': true,
+        'self': {
+          'id': 'self-1',
+          'host-name': 'macbook',
+          'tailscale-ips': ['100.64.0.1'],
+          'online': true,
+        },
+        'peers': [
+          {
+            'id': 'peer-1',
+            'host-name': 'nas',
+            'dns-name': 'nas.tail123.ts.net.',
+            'os': 'linux',
+            'tailscale-ips': ['100.64.0.2'],
+            'online': true,
+            'cur-addr': '1.2.3.4:41641',
+            'can-receive-files': true,
+          },
+        ],
+      },
+      CoreMethod.tailscaleStartLogin => {
+        'auth-url': 'https://login.tailscale.com/a/abc',
+      },
+      CoreMethod.tailscalePing => {
+        'ip': '100.64.0.2',
+        'node-name': 'nas',
+        'latency-ms': 11.5,
+        'direct': true,
+        'endpoint': '1.2.3.4:41641',
+      },
+      CoreMethod.tailscaleSendFile => {
+        'transfer-id': 'tx-1',
+        'direction': 'send',
+        'status': 'done',
+        'file-name': 'hello.txt',
+        'peer-id': 'peer-1',
+        'peer-name': 'nas',
+        'sent-bytes': 5,
+        'total-bytes': 5,
+        'time': '2026-11-28T10:00:00Z',
+      },
+      CoreMethod.tailscaleCancelTransfer => null,
+      CoreMethod.tailscaleSetExitNode => null,
+      CoreMethod.tunnelSync || CoreMethod.tunnelStatus => {
+        'running': true,
+        'managed': [
+          {
+            'id': 'pf-1',
+            'state': 'listening',
+            'bound-address': '127.0.0.1:8080',
+            'active-connections': 1,
+            'total-connections': 3,
+            'upload': 100,
+            'download': 200,
+          },
+        ],
+        'profile-tunnels': [
+          {
+            'network': ['tcp'],
+            'address': '127.0.0.1:9000',
+            'target': '10.0.0.1:80',
+            'proxy': 'DIRECT',
+          },
+        ],
+      },
+      CoreMethod.tunnelTest => {
+        'ok': true,
+        'latency-ms': 4.2,
+        'resolved-proxy': 'DIRECT',
+      },
       _ => null,
     };
     return model == null ? result : model(result);
@@ -785,4 +862,132 @@ void main() {
     expect(spilled.file, '/home/responses/1234.json');
     expect(spilled.toJson(), containsPair('file', '/home/responses/1234.json'));
   });
+
+  test(
+    'tailscale and port-forward methods encode arguments and decode results',
+    () async {
+      final handler = _RecordingCoreHandler();
+
+      final status = await handler.getTailscaleStatus();
+      expect(status.configured, isTrue);
+      expect(status.peers.single.displayName, 'nas');
+
+      final login = await handler.startTailscaleLogin(force: true);
+      expect(handler.calls[CoreMethod.tailscaleStartLogin], {'force': true});
+      expect(login.authUrl, 'https://login.tailscale.com/a/abc');
+
+      final ping = await handler.pingTailscalePeer(
+        ip: '100.64.0.2',
+        type: TailscalePingType.tsmp,
+        timeoutMs: 3000,
+      );
+      expect(handler.calls[CoreMethod.tailscalePing], {
+        'ip': '100.64.0.2',
+        'type': 'tsmp',
+        'timeout-ms': 3000,
+      });
+      expect(ping.direct, isTrue);
+      expect(ping.latencyMs, 11.5);
+
+      final sent = await handler.sendTaildropFile(
+        transferId: 'tx-1',
+        targetId: 'peer-1',
+        peerName: 'nas',
+        fileName: 'hello.txt',
+        stagedName: 'tx-1.bin',
+      );
+      expect(handler.calls[CoreMethod.tailscaleSendFile], {
+        'transfer-id': 'tx-1',
+        'target-id': 'peer-1',
+        'peer-name': 'nas',
+        'file-name': 'hello.txt',
+        'staged-name': 'tx-1.bin',
+      });
+      expect(sent.status, TaildropTransferStatus.done);
+
+      await handler.cancelTaildropTransfer('tx-1');
+      expect(handler.calls[CoreMethod.tailscaleCancelTransfer], {
+        'transfer-id': 'tx-1',
+      });
+
+      await handler.setTailscaleExitNode(
+        exitNode: '100.64.0.2',
+        allowLanAccess: true,
+      );
+      expect(handler.calls[CoreMethod.tailscaleSetExitNode], {
+        'exit-node': '100.64.0.2',
+        'allow-lan-access': true,
+      });
+
+      const rule = PortForward(
+        id: 'pf-1',
+        name: 'Web',
+        listenPort: 8080,
+        targetHost: '100.64.0.2',
+        targetPort: 80,
+        proxy: 'FLCLASH-TAILSCALE',
+      );
+      final snap = await handler.syncPortForwards([rule]);
+      expect(handler.calls[CoreMethod.tunnelSync], {
+        'rules': [rule.toJson()],
+      });
+      expect(snap.running, isTrue);
+      expect(snap.managed.single.state, PortForwardState.listening);
+      expect(snap.profileTunnels.single.address, '127.0.0.1:9000');
+
+      final current = await handler.getPortForwardStatus();
+      expect(current.managed.single.totalConnections, 3);
+
+      final probe = await handler.testPortForward(
+        targetHost: '100.64.0.2',
+        targetPort: 80,
+        proxy: 'DIRECT',
+        timeoutMs: 2500,
+      );
+      expect(handler.calls[CoreMethod.tunnelTest], {
+        'target-host': '100.64.0.2',
+        'target-port': 80,
+        'proxy': 'DIRECT',
+        'timeout-ms': 2500,
+      });
+      expect(probe.ok, isTrue);
+      expect(probe.resolvedProxy, 'DIRECT');
+
+      final events = coreEventsFromData([
+        {
+          'type': 'taildrop',
+          'data': {
+            'transfer-id': 'rx-1',
+            'direction': 'receive',
+            'status': 'done',
+            'file-name': 'photo.jpg',
+            'path': '/tmp/photo.jpg',
+            'sent-bytes': 128,
+            'total-bytes': 128,
+            'time': '2026-11-28T10:00:00Z',
+          },
+        },
+      ]);
+      expect(events.single.type, CoreEventType.taildrop);
+      final listener = _RecordingTaildropListener();
+      coreEventManager.addListener(listener);
+      addTearDown(() => coreEventManager.removeListener(listener));
+      coreEventManager.sendEvent(events.single);
+      await Future<void>.delayed(Duration.zero);
+      expect(listener.transfers.single.fileName, 'photo.jpg');
+      expect(
+        listener.transfers.single.direction,
+        TaildropTransferDirection.receive,
+      );
+    },
+  );
+}
+
+class _RecordingTaildropListener with CoreEventListener {
+  final List<TaildropTransfer> transfers = [];
+
+  @override
+  void onTaildrop(TaildropTransfer transfer) {
+    transfers.add(transfer);
+  }
 }

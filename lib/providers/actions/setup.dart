@@ -80,11 +80,14 @@ class SetupAction extends _$SetupAction {
   SetupParams get _setupParams => SetupParams(
     selectedMap: ref.read(selectedMapProvider),
     options: ref.read(coreOptionsProvider),
+    portForwards: ref.read(safeModeProvider)
+        ? const []
+        : ref.read(portForwardsProvider),
   );
 
-  // The selection reaches the Core through changeProxy, not through an apply.
+  // Selection and managed port forwards reach the Core via live RPCs.
   SetupParams get _appliedParams =>
-      _setupParams.copyWith(selectedMap: const {});
+      _setupParams.copyWith(selectedMap: const {}, portForwards: null);
 
   Future<bool> fullSetup() async {
     if (!ref.read(initProvider)) return true;
@@ -491,7 +494,9 @@ class SetupAction extends _$SetupAction {
           setupState,
           _effectivePatchConfig(ref.read(patchClashConfigProvider)),
           ref.read(networkSettingProvider),
-          ref.read(tailscaleSettingProvider),
+          ref
+              .read(tailscaleSettingProvider)
+              .setupOnly(isDesktop: system.isDesktop),
           _appliedParams,
         );
   }
@@ -651,7 +656,12 @@ class SetupAction extends _$SetupAction {
         safeMode: ref.read(safeModeProvider),
         mitmModules: setupState.mitmModules,
         tailscaleProps: ref.read(tailscaleSettingProvider),
-        enableTaildrop: system.isAndroid,
+        enableTaildrop:
+            !ref.read(safeModeProvider) &&
+            ref.read(tailscaleSettingProvider).taildropEnable,
+        taildropDirOverride: system.isDesktop
+            ? kDesktopTaildropStagingDir
+            : null,
       ),
     );
     if (profileBase == null) {
@@ -854,7 +864,9 @@ class SetupAction extends _$SetupAction {
     final pushWatch = Stopwatch()..start();
     final realPatchConfig = _effectivePatchConfig(patchConfig);
     final networkSetting = ref.read(networkSettingProvider);
-    final tailscaleSetting = ref.read(tailscaleSettingProvider);
+    final tailscaleSetting = ref
+        .read(tailscaleSettingProvider)
+        .setupOnly(isDesktop: system.isDesktop);
     SetupState? setupState;
     final realProfile = await globalState.safeRun(() async {
       final state = await ref.read(setupStateProvider(profile?.id).future);

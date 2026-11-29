@@ -4341,4 +4341,328 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tailscaleTaildropSettingsFailed =>
       'Could not open storage settings. Grant FlClash All files access in Android Settings.';
+
+  @override
+  String get coreDisconnected => 'Core disconnected';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get duplicate => 'Duplicate';
+
+  @override
+  String get online => 'Online';
+
+  @override
+  String get offline => 'Offline';
+
+  @override
+  String get stopped => 'Stopped';
+
+  @override
+  String get starting => 'Starting';
+
+  @override
+  String get tailscaleControlUrl => 'Control server URL';
+
+  @override
+  String get tailscaleControlUrlDesc =>
+      'Optional custom control URL (e.g. Headscale). Built-in MagicDNS auto-routing covers +.ts.net.';
+
+  @override
+  String get tailscaleControlUrlInvalid =>
+      'Enter an http:// or https:// URL, or leave empty for the default Tailscale server.';
+
+  @override
+  String get tailscaleExitNode => 'Exit node';
+
+  @override
+  String get tailscaleExitNodeAuto => 'Automatic (best available)';
+
+  @override
+  String get tailscaleExitNodeAllowLan => 'Allow LAN access';
+
+  @override
+  String get tailscaleExitNodeAllowLanDesc =>
+      'Keep local network devices reachable while routing through an exit node';
+
+  @override
+  String get tailscaleSignIn => 'Sign in in browser';
+
+  @override
+  String get tailscaleNeedsLogin => 'Needs sign-in';
+
+  @override
+  String get tailscaleNeedsMachineAuth => 'Needs approval';
+
+  @override
+  String get tailscaleNotConfigured => 'Not configured';
+
+  @override
+  String get tailscalePeers => 'Peers';
+
+  @override
+  String tailscalePeersSummary(int online, int total) {
+    return '$online of $total online';
+  }
+
+  @override
+  String get tailscaleNoPeers => 'No peers found on this tailnet';
+
+  @override
+  String get tailscaleThisDevice => 'This device';
+
+  @override
+  String get tailscaleTailnet => 'Tailnet';
+
+  @override
+  String get tailscaleMagicDns => 'MagicDNS';
+
+  @override
+  String get tailscaleHealth => 'Health warnings';
+
+  @override
+  String get tailscalePing => 'Ping';
+
+  @override
+  String get tailscalePingAll => 'Ping online peers';
+
+  @override
+  String get tailscalePingType => 'Ping mode';
+
+  @override
+  String tailscalePingDirect(String endpoint) {
+    return 'Direct ($endpoint)';
+  }
+
+  @override
+  String tailscalePingRelay(String region) {
+    return 'Relay (DERP $region)';
+  }
+
+  @override
+  String tailscaleRelay(String region) {
+    return 'DERP $region';
+  }
+
+  @override
+  String get tailscaleConnection => 'Connection';
+
+  @override
+  String get tailscaleTraffic => 'Traffic';
+
+  @override
+  String get tailscaleLastHandshake => 'Last handshake';
+
+  @override
+  String get tailscaleLastSeen => 'Last seen';
+
+  @override
+  String get tailscaleAdvertisedRoutes => 'Subnet routes';
+
+  @override
+  String get tailscaleAddRoute => 'Add route';
+
+  @override
+  String tailscaleRouteAdded(String route) {
+    return 'Added route $route';
+  }
+
+  @override
+  String get tailscaleCopyIp => 'Copy Tailscale IP';
+
+  @override
+  String get tailscaleCopyMagicDns => 'Copy MagicDNS';
+
+  @override
+  String get tailscaleForwardPortToPeer => 'Forward port to peer';
+
+  @override
+  String get tailscaleUseAsExitNode => 'Use as exit node';
+
+  @override
+  String get tailscaleClearExitNode => 'Clear exit node';
+
+  @override
+  String get tailscaleLoginUrlUnavailable =>
+      'Login link is not ready yet. Try again in a moment.';
+
+  @override
+  String get taildropEnable => 'Auto-export received files';
+
+  @override
+  String get taildropEnableDesc =>
+      'Export incoming Taildrop files into the folder below. Disabling pauses automatic export until re-enabled.';
+
+  @override
+  String get taildropSendFile => 'Send file';
+
+  @override
+  String get taildropSendToPeer => 'Send file via Taildrop';
+
+  @override
+  String get taildropSelectPeer => 'Select recipient peer';
+
+  @override
+  String get taildropNoTargets => 'No online peers can receive Taildrop files';
+
+  @override
+  String get taildropTransfers => 'Recent transfers';
+
+  @override
+  String get taildropNoTransfers => 'No Taildrop transfers yet';
+
+  @override
+  String get taildropSending => 'Sending';
+
+  @override
+  String get taildropSent => 'Sent';
+
+  @override
+  String get taildropReceived => 'Received';
+
+  @override
+  String get taildropCancelled => 'Cancelled';
+
+  @override
+  String get taildropFailed => 'Failed';
+
+  @override
+  String taildropReceivedFile(String fileName, String size) {
+    return 'Received $fileName ($size) via Taildrop';
+  }
+
+  @override
+  String taildropReceiveFailed(String fileName, String error) {
+    return 'Failed to receive $fileName: $error';
+  }
+
+  @override
+  String get taildropOpenFolder => 'Open folder';
+
+  @override
+  String get taildropCopyPath => 'Copy path';
+
+  @override
+  String get portForwarding => 'Port forwarding';
+
+  @override
+  String get portForwardingDesc =>
+      'Forward local TCP/UDP ports through rules, Tailscale, or proxies';
+
+  @override
+  String portForwardingSummary(int listening, int total) {
+    return '$listening active · $total rules';
+  }
+
+  @override
+  String get portForwardAdd => 'Add port forward';
+
+  @override
+  String get portForwardEdit => 'Edit port forward';
+
+  @override
+  String get portForwardEmpty => 'No port forwards configured';
+
+  @override
+  String get portForwardSafeModeNotice =>
+      'Port forwarding is paused in Safe Mode.';
+
+  @override
+  String get portForwardStoppedNotice =>
+      'Start FlClash to activate enabled port forwards.';
+
+  @override
+  String get portForwardListening => 'Listening';
+
+  @override
+  String get portForwardListenHost => 'Listen address';
+
+  @override
+  String get portForwardListenHostLocal => 'Loopback only (127.0.0.1)';
+
+  @override
+  String get portForwardListenHostLan => 'All interfaces (0.0.0.0)';
+
+  @override
+  String get portForwardListenHostLoopbackV6 => 'IPv6 loopback (::1)';
+
+  @override
+  String get portForwardListenHostCustom => 'Custom IP';
+
+  @override
+  String get portForwardListenHostWarning =>
+      'Binding to a non-loopback address exposes this forwarded port to other devices on your network.';
+
+  @override
+  String get portForwardListenPort => 'Listen port';
+
+  @override
+  String get portForwardTargetHost => 'Target host';
+
+  @override
+  String get portForwardTargetPort => 'Target port';
+
+  @override
+  String get portForwardOutbound => 'Outbound';
+
+  @override
+  String get portForwardFollowRules => 'Follow rules';
+
+  @override
+  String get portForwardPickTailscalePeer => 'Pick Tailscale peer';
+
+  @override
+  String get portForwardCopyLocal => 'Copy local address';
+
+  @override
+  String get portForwardTestTarget => 'Test TCP target';
+
+  @override
+  String get portForwardTestUdpUnsupported =>
+      'TCP reachability test is unavailable for UDP-only forwards.';
+
+  @override
+  String portForwardTestSuccess(String latency, String proxy) {
+    return 'Reachable in $latency ms via $proxy';
+  }
+
+  @override
+  String portForwardTestFailed(String error) {
+    return 'Target unreachable: $error';
+  }
+
+  @override
+  String get portForwardProfileTunnels => 'Profile tunnels';
+
+  @override
+  String portForwardActiveConns(int count) {
+    return '$count active';
+  }
+
+  @override
+  String get portForwardInvalidListenHost =>
+      'Enter a valid IPv4 or IPv6 listen address.';
+
+  @override
+  String get portForwardInvalidPort => 'Enter a port between 1 and 65535.';
+
+  @override
+  String get portForwardInvalidTargetHost =>
+      'Enter a valid target hostname or IP address.';
+
+  @override
+  String portForwardConflict(String rule) {
+    return 'Listen address conflicts with rule \"$rule\".';
+  }
+
+  @override
+  String get portForwardNetworkTcp => 'TCP';
+
+  @override
+  String get portForwardNetworkUdp => 'UDP';
+
+  @override
+  String get portForwardNetworkTcpUdp => 'TCP + UDP';
 }

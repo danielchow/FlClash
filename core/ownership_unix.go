@@ -153,9 +153,37 @@ func reclaimOwnership(homeDir string) {
 	log.Infoln("[APP] reclaimed %d of %d elevated entries under %s", reclaimed, len(targets), homeDir)
 }
 
+func isWithinHomeDir(homeDir, target string) bool {
+	if homeDir == "" || target == "" {
+		return false
+	}
+	cleanHome := filepath.Clean(homeDir)
+	cleanTarget := filepath.Clean(target)
+	rel, err := filepath.Rel(cleanHome, cleanTarget)
+	if err != nil || (rel != "." && !filepath.IsLocal(rel)) {
+		return false
+	}
+	evalHome, err := filepath.EvalSymlinks(cleanHome)
+	if err != nil {
+		return false
+	}
+	if rel == "." {
+		return true
+	}
+	evalParent, err := filepath.EvalSymlinks(filepath.Dir(cleanTarget))
+	if err != nil {
+		return false
+	}
+	parentRel, err := filepath.Rel(evalHome, evalParent)
+	if err != nil {
+		return false
+	}
+	return parentRel == "." || filepath.IsLocal(parentRel)
+}
+
 func reclaimDirOwnership(path string) {
 	homeDir, _ := reclaimHomeDir.Load().(string)
-	if !isElevated() || !canReclaim(homeDir, realUid) {
+	if !isElevated() || !canReclaim(homeDir, realUid) || !isWithinHomeDir(homeDir, path) {
 		return
 	}
 	info, err := os.Lstat(path)
@@ -167,6 +195,42 @@ func reclaimDirOwnership(path string) {
 	if _, err := reclaimEntry(target, realUid, realGid); err != nil {
 		log.Warnln("[APP] reclaim %s: %v", path, err)
 	}
+}
+
+func reclaimFileOwnership(path string) {
+	homeDir, _ := reclaimHomeDir.Load().(string)
+	if !isElevated() || !canReclaim(homeDir, realUid) || !isWithinHomeDir(homeDir, path) {
+		return
+	}
+	info, err := os.Lstat(path)
+	if err != nil || info.IsDir() || !shouldReclaimEntry(info, realUid) {
+		return
+	}
+	stat := info.Sys().(*syscall.Stat_t)
+	target := reclaimTarget{path: path, dev: uint64(stat.Dev), ino: uint64(stat.Ino)}
+	if _, err := reclaimEntry(target, realUid, realGid); err != nil {
+		log.Warnln("[APP] reclaim %s: %v", path, err)
+	}
+}
+
+func validateStagedOutboxFileInfo(info fs.FileInfo) error {
+	if !info.Mode().IsRegular() {
+		return &MethodError{Code: "invalid_arguments", Message: "staged file must be a regular file"}
+	}
+	if !isElevated() {
+		return nil
+	}
+	stat, ok := info.Sys().(*syscall.Stat_t)
+	if !ok {
+		return &MethodError{Code: "invalid_arguments", Message: "unable to inspect staged file ownership"}
+	}
+	if stat.Nlink > 1 {
+		return &MethodError{Code: "invalid_arguments", Message: "staged file must not be a hard link"}
+	}
+	if int(stat.Uid) != realUid {
+		return &MethodError{Code: "invalid_arguments", Message: "staged file must be owned by caller"}
+	}
+	return nil
 }
 
 func initOwnership(homeDir string) {

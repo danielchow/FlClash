@@ -7619,6 +7619,582 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not open storage settings. Grant FlClash All files access in Android Settings.'**
   String get tailscaleTaildropSettingsFailed;
+
+  /// No description provided for @coreDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Core disconnected'**
+  String get coreDisconnected;
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// No description provided for @duplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get duplicate;
+
+  /// No description provided for @online.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get online;
+
+  /// No description provided for @offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get offline;
+
+  /// No description provided for @stopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get stopped;
+
+  /// No description provided for @starting.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting'**
+  String get starting;
+
+  /// No description provided for @tailscaleControlUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Control server URL'**
+  String get tailscaleControlUrl;
+
+  /// No description provided for @tailscaleControlUrlDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional custom control URL (e.g. Headscale). Built-in MagicDNS auto-routing covers +.ts.net.'**
+  String get tailscaleControlUrlDesc;
+
+  /// No description provided for @tailscaleControlUrlInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an http:// or https:// URL, or leave empty for the default Tailscale server.'**
+  String get tailscaleControlUrlInvalid;
+
+  /// No description provided for @tailscaleExitNode.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit node'**
+  String get tailscaleExitNode;
+
+  /// No description provided for @tailscaleExitNodeAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic (best available)'**
+  String get tailscaleExitNodeAuto;
+
+  /// No description provided for @tailscaleExitNodeAllowLan.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow LAN access'**
+  String get tailscaleExitNodeAllowLan;
+
+  /// No description provided for @tailscaleExitNodeAllowLanDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep local network devices reachable while routing through an exit node'**
+  String get tailscaleExitNodeAllowLanDesc;
+
+  /// No description provided for @tailscaleSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in in browser'**
+  String get tailscaleSignIn;
+
+  /// No description provided for @tailscaleNeedsLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs sign-in'**
+  String get tailscaleNeedsLogin;
+
+  /// No description provided for @tailscaleNeedsMachineAuth.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs approval'**
+  String get tailscaleNeedsMachineAuth;
+
+  /// No description provided for @tailscaleNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Not configured'**
+  String get tailscaleNotConfigured;
+
+  /// No description provided for @tailscalePeers.
+  ///
+  /// In en, this message translates to:
+  /// **'Peers'**
+  String get tailscalePeers;
+
+  /// No description provided for @tailscalePeersSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{online} of {total} online'**
+  String tailscalePeersSummary(int online, int total);
+
+  /// No description provided for @tailscaleNoPeers.
+  ///
+  /// In en, this message translates to:
+  /// **'No peers found on this tailnet'**
+  String get tailscaleNoPeers;
+
+  /// No description provided for @tailscaleThisDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'This device'**
+  String get tailscaleThisDevice;
+
+  /// No description provided for @tailscaleTailnet.
+  ///
+  /// In en, this message translates to:
+  /// **'Tailnet'**
+  String get tailscaleTailnet;
+
+  /// No description provided for @tailscaleMagicDns.
+  ///
+  /// In en, this message translates to:
+  /// **'MagicDNS'**
+  String get tailscaleMagicDns;
+
+  /// No description provided for @tailscaleHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health warnings'**
+  String get tailscaleHealth;
+
+  /// No description provided for @tailscalePing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ping'**
+  String get tailscalePing;
+
+  /// No description provided for @tailscalePingAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Ping online peers'**
+  String get tailscalePingAll;
+
+  /// No description provided for @tailscalePingType.
+  ///
+  /// In en, this message translates to:
+  /// **'Ping mode'**
+  String get tailscalePingType;
+
+  /// No description provided for @tailscalePingDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct ({endpoint})'**
+  String tailscalePingDirect(String endpoint);
+
+  /// No description provided for @tailscalePingRelay.
+  ///
+  /// In en, this message translates to:
+  /// **'Relay (DERP {region})'**
+  String tailscalePingRelay(String region);
+
+  /// No description provided for @tailscaleRelay.
+  ///
+  /// In en, this message translates to:
+  /// **'DERP {region}'**
+  String tailscaleRelay(String region);
+
+  /// No description provided for @tailscaleConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection'**
+  String get tailscaleConnection;
+
+  /// No description provided for @tailscaleTraffic.
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic'**
+  String get tailscaleTraffic;
+
+  /// No description provided for @tailscaleLastHandshake.
+  ///
+  /// In en, this message translates to:
+  /// **'Last handshake'**
+  String get tailscaleLastHandshake;
+
+  /// No description provided for @tailscaleLastSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen'**
+  String get tailscaleLastSeen;
+
+  /// No description provided for @tailscaleAdvertisedRoutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Subnet routes'**
+  String get tailscaleAdvertisedRoutes;
+
+  /// No description provided for @tailscaleAddRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Add route'**
+  String get tailscaleAddRoute;
+
+  /// No description provided for @tailscaleRouteAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added route {route}'**
+  String tailscaleRouteAdded(String route);
+
+  /// No description provided for @tailscaleCopyIp.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Tailscale IP'**
+  String get tailscaleCopyIp;
+
+  /// No description provided for @tailscaleCopyMagicDns.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy MagicDNS'**
+  String get tailscaleCopyMagicDns;
+
+  /// No description provided for @tailscaleForwardPortToPeer.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward port to peer'**
+  String get tailscaleForwardPortToPeer;
+
+  /// No description provided for @tailscaleUseAsExitNode.
+  ///
+  /// In en, this message translates to:
+  /// **'Use as exit node'**
+  String get tailscaleUseAsExitNode;
+
+  /// No description provided for @tailscaleClearExitNode.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear exit node'**
+  String get tailscaleClearExitNode;
+
+  /// No description provided for @tailscaleLoginUrlUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Login link is not ready yet. Try again in a moment.'**
+  String get tailscaleLoginUrlUnavailable;
+
+  /// No description provided for @taildropEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-export received files'**
+  String get taildropEnable;
+
+  /// No description provided for @taildropEnableDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Export incoming Taildrop files into the folder below. Disabling pauses automatic export until re-enabled.'**
+  String get taildropEnableDesc;
+
+  /// No description provided for @taildropSendFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Send file'**
+  String get taildropSendFile;
+
+  /// No description provided for @taildropSendToPeer.
+  ///
+  /// In en, this message translates to:
+  /// **'Send file via Taildrop'**
+  String get taildropSendToPeer;
+
+  /// No description provided for @taildropSelectPeer.
+  ///
+  /// In en, this message translates to:
+  /// **'Select recipient peer'**
+  String get taildropSelectPeer;
+
+  /// No description provided for @taildropNoTargets.
+  ///
+  /// In en, this message translates to:
+  /// **'No online peers can receive Taildrop files'**
+  String get taildropNoTargets;
+
+  /// No description provided for @taildropTransfers.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent transfers'**
+  String get taildropTransfers;
+
+  /// No description provided for @taildropNoTransfers.
+  ///
+  /// In en, this message translates to:
+  /// **'No Taildrop transfers yet'**
+  String get taildropNoTransfers;
+
+  /// No description provided for @taildropSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending'**
+  String get taildropSending;
+
+  /// No description provided for @taildropSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get taildropSent;
+
+  /// No description provided for @taildropReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get taildropReceived;
+
+  /// No description provided for @taildropCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get taildropCancelled;
+
+  /// No description provided for @taildropFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get taildropFailed;
+
+  /// No description provided for @taildropReceivedFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Received {fileName} ({size}) via Taildrop'**
+  String taildropReceivedFile(String fileName, String size);
+
+  /// No description provided for @taildropReceiveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to receive {fileName}: {error}'**
+  String taildropReceiveFailed(String fileName, String error);
+
+  /// No description provided for @taildropOpenFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Open folder'**
+  String get taildropOpenFolder;
+
+  /// No description provided for @taildropCopyPath.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy path'**
+  String get taildropCopyPath;
+
+  /// No description provided for @portForwarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Port forwarding'**
+  String get portForwarding;
+
+  /// No description provided for @portForwardingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward local TCP/UDP ports through rules, Tailscale, or proxies'**
+  String get portForwardingDesc;
+
+  /// No description provided for @portForwardingSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{listening} active · {total} rules'**
+  String portForwardingSummary(int listening, int total);
+
+  /// No description provided for @portForwardAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add port forward'**
+  String get portForwardAdd;
+
+  /// No description provided for @portForwardEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit port forward'**
+  String get portForwardEdit;
+
+  /// No description provided for @portForwardEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No port forwards configured'**
+  String get portForwardEmpty;
+
+  /// No description provided for @portForwardSafeModeNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Port forwarding is paused in Safe Mode.'**
+  String get portForwardSafeModeNotice;
+
+  /// No description provided for @portForwardStoppedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Start FlClash to activate enabled port forwards.'**
+  String get portForwardStoppedNotice;
+
+  /// No description provided for @portForwardListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening'**
+  String get portForwardListening;
+
+  /// No description provided for @portForwardListenHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen address'**
+  String get portForwardListenHost;
+
+  /// No description provided for @portForwardListenHostLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Loopback only (127.0.0.1)'**
+  String get portForwardListenHostLocal;
+
+  /// No description provided for @portForwardListenHostLan.
+  ///
+  /// In en, this message translates to:
+  /// **'All interfaces (0.0.0.0)'**
+  String get portForwardListenHostLan;
+
+  /// No description provided for @portForwardListenHostLoopbackV6.
+  ///
+  /// In en, this message translates to:
+  /// **'IPv6 loopback (::1)'**
+  String get portForwardListenHostLoopbackV6;
+
+  /// No description provided for @portForwardListenHostCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom IP'**
+  String get portForwardListenHostCustom;
+
+  /// No description provided for @portForwardListenHostWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Binding to a non-loopback address exposes this forwarded port to other devices on your network.'**
+  String get portForwardListenHostWarning;
+
+  /// No description provided for @portForwardListenPort.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen port'**
+  String get portForwardListenPort;
+
+  /// No description provided for @portForwardTargetHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Target host'**
+  String get portForwardTargetHost;
+
+  /// No description provided for @portForwardTargetPort.
+  ///
+  /// In en, this message translates to:
+  /// **'Target port'**
+  String get portForwardTargetPort;
+
+  /// No description provided for @portForwardOutbound.
+  ///
+  /// In en, this message translates to:
+  /// **'Outbound'**
+  String get portForwardOutbound;
+
+  /// No description provided for @portForwardFollowRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow rules'**
+  String get portForwardFollowRules;
+
+  /// No description provided for @portForwardPickTailscalePeer.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick Tailscale peer'**
+  String get portForwardPickTailscalePeer;
+
+  /// No description provided for @portForwardCopyLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy local address'**
+  String get portForwardCopyLocal;
+
+  /// No description provided for @portForwardTestTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Test TCP target'**
+  String get portForwardTestTarget;
+
+  /// No description provided for @portForwardTestUdpUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'TCP reachability test is unavailable for UDP-only forwards.'**
+  String get portForwardTestUdpUnsupported;
+
+  /// No description provided for @portForwardTestSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Reachable in {latency} ms via {proxy}'**
+  String portForwardTestSuccess(String latency, String proxy);
+
+  /// No description provided for @portForwardTestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Target unreachable: {error}'**
+  String portForwardTestFailed(String error);
+
+  /// No description provided for @portForwardProfileTunnels.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile tunnels'**
+  String get portForwardProfileTunnels;
+
+  /// No description provided for @portForwardActiveConns.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} active'**
+  String portForwardActiveConns(int count);
+
+  /// No description provided for @portForwardInvalidListenHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid IPv4 or IPv6 listen address.'**
+  String get portForwardInvalidListenHost;
+
+  /// No description provided for @portForwardInvalidPort.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a port between 1 and 65535.'**
+  String get portForwardInvalidPort;
+
+  /// No description provided for @portForwardInvalidTargetHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid target hostname or IP address.'**
+  String get portForwardInvalidTargetHost;
+
+  /// No description provided for @portForwardConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen address conflicts with rule \"{rule}\".'**
+  String portForwardConflict(String rule);
+
+  /// No description provided for @portForwardNetworkTcp.
+  ///
+  /// In en, this message translates to:
+  /// **'TCP'**
+  String get portForwardNetworkTcp;
+
+  /// No description provided for @portForwardNetworkUdp.
+  ///
+  /// In en, this message translates to:
+  /// **'UDP'**
+  String get portForwardNetworkUdp;
+
+  /// No description provided for @portForwardNetworkTcpUdp.
+  ///
+  /// In en, this message translates to:
+  /// **'TCP + UDP'**
+  String get portForwardNetworkTcpUdp;
 }
 
 class _AppLocalizationsDelegate

@@ -60,7 +60,11 @@ setupPatch(Ref ref) {
         ref.watch(
           networkSettingProvider.select((state) => state.bypassPrivateRoute),
         ),
-    tailscaleProps: ref.watch(tailscaleSettingProvider),
+    tailscaleProps: ref.watch(
+      tailscaleSettingProvider.select(
+        (state) => state.setupOnly(isDesktop: system.isDesktop),
+      ),
+    ),
   );
 }
 
@@ -202,6 +206,8 @@ SharedState sharedState(Ref ref) {
   final currentProfileName = currentProfile.label;
   final selectedMap = currentProfile.selectedMap;
   final onlyStatisticsProxy = appSetting.onlyStatisticsProxy;
+  final safeMode = ref.watch(safeModeProvider);
+  final portForwards = ref.watch(portForwardsProvider);
   return SharedState(
     currentProfileName: currentProfileName,
     onlyStatisticsProxy: onlyStatisticsProxy,
@@ -213,6 +219,7 @@ SharedState sharedState(Ref ref) {
     setupParams: SetupParams(
       selectedMap: selectedMap,
       options: ref.watch(coreOptionsProvider),
+      portForwards: safeMode ? const [] : portForwards,
     ),
     vpnOptions: ref.watch(vpnOptionsProvider).value,
     mitm: ref.watch(
